@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
   ...studioMetadata,
-  title: "Studio CMS · Pondok Pesantren Al-Muflihin",
+  title: "Studio CMS",
   robots: {
     index: false,
     follow: false,
