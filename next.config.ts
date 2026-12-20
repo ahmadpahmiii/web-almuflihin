@@ -30,6 +30,9 @@ const securityHeaders = [
     key: "Permissions-Policy",
     value: "camera=(), microphone=(), geolocation=(), browsing-topics=()",
   },
+  ...(isVercelPreview
+    ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]
+    : []),
   ...(isDev
     ? []
     : [

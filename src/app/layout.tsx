@@ -6,6 +6,7 @@ import {
   Plus_Jakarta_Sans,
 } from "next/font/google";
 import type { ReactNode } from "react";
+import { getSiteUrl } from "@/shared/config/site";
 import "./globals.css";
 
 const newsreader = Newsreader({
@@ -38,12 +39,27 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(getSiteUrl()),
   title: {
     default: "Pondok Pesantren Al-Muflihin Cirebon",
     template: "%s · Pondok Pesantren Al-Muflihin",
   },
   description:
     "Profil resmi Pondok Pesantren Al-Muflihin Gebang Ilir, Cirebon. Pendidikan TMI 6 tahun (SMP/MTs dan SMA/MA) bermanhaj Darunnajah dan Gontor.",
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    siteName: "Pondok Pesantren Al-Muflihin Cirebon",
+    title: "Pondok Pesantren Al-Muflihin Cirebon",
+    description:
+      "Profil resmi Pondok Pesantren Al-Muflihin Gebang Ilir, Cirebon. Pendidikan TMI 6 tahun (SMP/MTs dan SMA/MA) bermanhaj Darunnajah dan Gontor.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Pondok Pesantren Al-Muflihin Cirebon",
+    description:
+      "Profil resmi Pondok Pesantren Al-Muflihin Gebang Ilir, Cirebon. Pendidikan TMI 6 tahun (SMP/MTs dan SMA/MA) bermanhaj Darunnajah dan Gontor.",
+  },
 };
 
 export default function RootLayout({
