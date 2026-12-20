@@ -10,7 +10,7 @@ const cspDirectives = [
   `script-src 'self' 'unsafe-inline' https://core.sanity-cdn.com${isDev ? " 'unsafe-eval'" : ""}${isVercelPreview ? " https://vercel.live" : ""}`,
   `style-src 'self' 'unsafe-inline'${isVercelPreview ? " https://vercel.live" : ""}`,
   `img-src 'self' blob: data: https://cdn.sanity.io${isVercelPreview ? " https://vercel.live https://vercel.com" : ""}`,
-  `font-src 'self'${isVercelPreview ? " https://vercel.live https://assets.vercel.com" : ""}`,
+  `font-src 'self' https://design-system-static.sanity.io${isVercelPreview ? " https://vercel.live https://assets.vercel.com" : ""}`,
   `connect-src 'self' https://*.sanity.io wss://*.sanity.io https://core.sanity-cdn.com${isVercelPreview ? " https://vercel.live wss://ws-us3.pusher.com" : ""}`,
   "worker-src 'self' blob:",
   `frame-src 'self' https://www.youtube-nocookie.com https://maps.google.com https://www.google.com${isVercelPreview ? " https://vercel.live" : ""}`,
