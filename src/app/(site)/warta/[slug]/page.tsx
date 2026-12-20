@@ -12,6 +12,7 @@ import {
   getWartaBySlug,
 } from "@/features/warta/data/wartaRepository";
 import { WartaRichBody } from "@/features/warta/ui/WartaRichBody";
+import { getSiteUrl } from "@/shared/config/site";
 import { formatWibDate } from "@/shared/lib/formatters";
 import { EditorialImageReveal } from "@/shared/motion/EditorialImageReveal";
 import { Badge } from "@/shared/ui/Badge";
@@ -39,6 +40,23 @@ export async function generateMetadata({
   return {
     title: article.title,
     description: article.excerpt,
+    openGraph: {
+      type: "article",
+      title: article.title,
+      description: article.excerpt,
+      publishedTime: article.publishedAt,
+      authors: [article.authorName],
+      ...(article.coverMedia.imageUrl
+        ? {
+            images: [
+              {
+                url: article.coverMedia.imageUrl,
+                alt: article.coverMedia.alt,
+              },
+            ],
+          }
+        : {}),
+    },
   };
 }
 
@@ -53,7 +71,8 @@ export default async function WartaDetailPage({
   }
 
   const related = await getRelatedWarta(slug, 2);
-  const shareText = `${article.title} · Pondok Pesantren Al-Muflihin Cirebon\nhttps://almuflihin.ponpes.id/warta/${article.slug}`;
+  const siteUrl = getSiteUrl();
+  const shareText = `${article.title} · Pondok Pesantren Al-Muflihin Cirebon\n${siteUrl}/warta/${article.slug}`;
   const whatsappShareUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
 
   return (
