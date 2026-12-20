@@ -1,20 +1,39 @@
+import { eq } from "drizzle-orm";
 import { KONTAK_MOCK } from "@/data/mock/kontak.mock";
-import { sanityFetch } from "@/sanity/client";
-import { mapKontakData } from "@/sanity/mappers";
-import { PROFIL_QUERY } from "@/sanity/queries";
-import type { PROFIL_QUERY_RESULT } from "@/sanity/types.generated";
-import { isSanityConfigured } from "@/shared/config/env";
+import { isDatabaseConfigured } from "@/shared/config/env";
+import { getDb } from "@/shared/db";
+import { cachedDbRead } from "@/shared/db/cache";
+import { siteSettingsTable } from "@/shared/db/schema";
+import { siteSettingsSchemas } from "@/shared/validation/cmsSchemas";
 import type { KontakData } from "../domain/types";
 
 export async function getKontakData(): Promise<KontakData> {
-  if (!isSanityConfigured()) {
+  if (!isDatabaseConfigured()) {
     return KONTAK_MOCK;
   }
 
-  const doc = await sanityFetch<PROFIL_QUERY_RESULT>({
-    query: PROFIL_QUERY,
-    tags: ["kontak", "profil"],
-  });
+  return cachedDbRead(
+    async () => {
+      const db = getDb();
+      if (!db) {
+        return KONTAK_MOCK;
+      }
 
-  return mapKontakData(doc);
+      const [row] = await db
+        .select()
+        .from(siteSettingsTable)
+        .where(eq(siteSettingsTable.key, "kontak"))
+        .limit(1);
+
+      if (!row) {
+        return KONTAK_MOCK;
+      }
+
+      const parsed = siteSettingsSchemas.kontak.safeParse(row.data);
+      return parsed.success ? parsed.data : KONTAK_MOCK;
+    },
+    ["site-settings", "kontak"],
+    { tags: ["kontak"], revalidate: 3600 },
+    () => KONTAK_MOCK,
+  );
 }

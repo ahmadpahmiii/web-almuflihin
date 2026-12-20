@@ -30,6 +30,8 @@ export interface WartaArticle {
   excerpt: string;
   coverMedia: WartaMediaSlot;
   body: WartaBodyBlock[];
+  bodyHtml?: string;
+  bodyJson?: Record<string, unknown> | null;
   featured: boolean;
 }
 

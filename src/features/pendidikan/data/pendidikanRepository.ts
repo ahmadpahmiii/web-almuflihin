@@ -1,22 +1,41 @@
+import { eq } from "drizzle-orm";
 import { PENDIDIKAN_MOCK } from "@/data/mock/pendidikan.mock";
-import { sanityFetch } from "@/sanity/client";
-import { mapPendidikanData } from "@/sanity/mappers";
-import { PROFIL_QUERY } from "@/sanity/queries";
-import type { PROFIL_QUERY_RESULT } from "@/sanity/types.generated";
-import { isSanityConfigured } from "@/shared/config/env";
+import { isDatabaseConfigured } from "@/shared/config/env";
+import { getDb } from "@/shared/db";
+import { cachedDbRead } from "@/shared/db/cache";
+import { siteSettingsTable } from "@/shared/db/schema";
+import { siteSettingsSchemas } from "@/shared/validation/cmsSchemas";
 import type { BentoPillar, PendidikanData } from "../domain/types";
 
 export async function getPendidikanData(): Promise<PendidikanData> {
-  if (!isSanityConfigured()) {
+  if (!isDatabaseConfigured()) {
     return PENDIDIKAN_MOCK;
   }
 
-  const doc = await sanityFetch<PROFIL_QUERY_RESULT>({
-    query: PROFIL_QUERY,
-    tags: ["pendidikan", "profil"],
-  });
+  return cachedDbRead(
+    async () => {
+      const db = getDb();
+      if (!db) {
+        return PENDIDIKAN_MOCK;
+      }
 
-  return mapPendidikanData(doc);
+      const [row] = await db
+        .select()
+        .from(siteSettingsTable)
+        .where(eq(siteSettingsTable.key, "pendidikan"))
+        .limit(1);
+
+      if (!row) {
+        return PENDIDIKAN_MOCK;
+      }
+
+      const parsed = siteSettingsSchemas.pendidikan.safeParse(row.data);
+      return parsed.success ? parsed.data : PENDIDIKAN_MOCK;
+    },
+    ["site-settings", "pendidikan"],
+    { tags: ["pendidikan"], revalidate: 3600 },
+    () => PENDIDIKAN_MOCK,
+  );
 }
 
 export async function getBentoPillars(): Promise<BentoPillar[]> {

@@ -7,11 +7,11 @@ const isVercelPreview = Boolean(
 
 const cspDirectives = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' https://core.sanity-cdn.com${isDev ? " 'unsafe-eval'" : ""}${isVercelPreview ? " https://vercel.live" : ""}`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${isVercelPreview ? " https://vercel.live" : ""}`,
   `style-src 'self' 'unsafe-inline'${isVercelPreview ? " https://vercel.live" : ""}`,
-  `img-src 'self' blob: data: https://cdn.sanity.io${isVercelPreview ? " https://vercel.live https://vercel.com" : ""}`,
-  `font-src 'self' https://design-system-static.sanity.io${isVercelPreview ? " https://vercel.live https://assets.vercel.com" : ""}`,
-  `connect-src 'self' https://*.sanity.io wss://*.sanity.io https://core.sanity-cdn.com${isVercelPreview ? " https://vercel.live wss://ws-us3.pusher.com" : ""}`,
+  `img-src 'self' blob: data: https://*.public.blob.vercel-storage.com${isVercelPreview ? " https://vercel.live https://vercel.com" : ""}`,
+  `font-src 'self'${isVercelPreview ? " https://vercel.live https://assets.vercel.com" : ""}`,
+  `connect-src 'self' https://*.public.blob.vercel-storage.com https://*.blob.vercel-storage.com https://blob.vercel-storage.com https://vercel.com${isVercelPreview ? " https://vercel.live wss://ws-us3.pusher.com" : ""}`,
   "worker-src 'self' blob:",
   `frame-src 'self' https://www.youtube-nocookie.com https://maps.google.com https://www.google.com${isVercelPreview ? " https://vercel.live" : ""}`,
   "object-src 'none'",
@@ -40,6 +40,11 @@ const securityHeaders = [
       ]),
 ];
 
+const adminNoIndexHeaders = [
+  { key: "X-Robots-Tag", value: "noindex, nofollow" },
+  { key: "Cache-Control", value: "private, no-store" },
+];
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
@@ -48,7 +53,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "cdn.sanity.io",
+        hostname: "*.public.blob.vercel-storage.com",
       },
     ],
   },
@@ -57,6 +62,18 @@ const nextConfig: NextConfig = {
       {
         source: "/(.*)",
         headers: securityHeaders,
+      },
+      {
+        source: "/admin",
+        headers: adminNoIndexHeaders,
+      },
+      {
+        source: "/admin/:path*",
+        headers: adminNoIndexHeaders,
+      },
+      {
+        source: "/api/admin/:path*",
+        headers: adminNoIndexHeaders,
       },
     ];
   },

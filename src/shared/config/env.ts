@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-const SANITY_PROJECT_ID_REGEX = /^[a-z0-9-]+$/;
+z.config({ jitless: true });
 
 const optionalTrimmedString = z
   .string()
@@ -10,91 +10,84 @@ const optionalTrimmedString = z
     return trimmed && trimmed.length > 0 ? trimmed : undefined;
   });
 
-export const publicSanityEnvSchema = z.object({
-  NEXT_PUBLIC_SANITY_PROJECT_ID: optionalTrimmedString.refine(
-    (value) => value === undefined || SANITY_PROJECT_ID_REGEX.test(value),
-    "NEXT_PUBLIC_SANITY_PROJECT_ID harus berupa huruf kecil, angka, atau tanda hubung.",
-  ),
-  NEXT_PUBLIC_SANITY_DATASET: optionalTrimmedString.transform(
-    (value) => value ?? "staging",
-  ),
-  NEXT_PUBLIC_SANITY_API_VERSION: optionalTrimmedString.transform(
-    (value) => value ?? "2026-01-01",
-  ),
+export const serverEnvSchema = z.object({
+  DATABASE_URL: optionalTrimmedString,
+  BLOB_READ_WRITE_TOKEN: optionalTrimmedString,
+  ADMIN_EMAIL: optionalTrimmedString,
+  ADMIN_PASSWORD: optionalTrimmedString,
+  ADMIN_SESSION_SECRET: optionalTrimmedString,
 });
 
-export const serverSanityEnvSchema = publicSanityEnvSchema.extend({
-  SANITY_API_READ_TOKEN: optionalTrimmedString,
-  SANITY_REVALIDATE_SECRET: optionalTrimmedString,
-});
+export type ServerEnv = z.infer<typeof serverEnvSchema>;
 
-export type PublicSanityEnv = z.infer<typeof publicSanityEnvSchema>;
-export type ServerSanityEnv = z.infer<typeof serverSanityEnvSchema>;
-
-export function parsePublicSanityEnv(raw: {
-  NEXT_PUBLIC_SANITY_PROJECT_ID?: string;
-  NEXT_PUBLIC_SANITY_DATASET?: string;
-  NEXT_PUBLIC_SANITY_API_VERSION?: string;
-}): PublicSanityEnv {
-  const parsed = publicSanityEnvSchema.safeParse(raw, { jitless: true });
+export function parseServerEnv(raw: {
+  DATABASE_URL?: string;
+  BLOB_READ_WRITE_TOKEN?: string;
+  ADMIN_EMAIL?: string;
+  ADMIN_PASSWORD?: string;
+  ADMIN_SESSION_SECRET?: string;
+}): ServerEnv {
+  const parsed = serverEnvSchema.safeParse(raw, { jitless: true });
   if (parsed.success) {
     return parsed.data;
   }
   return {
-    NEXT_PUBLIC_SANITY_PROJECT_ID: undefined,
-    NEXT_PUBLIC_SANITY_DATASET:
-      raw.NEXT_PUBLIC_SANITY_DATASET?.trim() || "staging",
-    NEXT_PUBLIC_SANITY_API_VERSION:
-      raw.NEXT_PUBLIC_SANITY_API_VERSION?.trim() || "2026-01-01",
+    DATABASE_URL: raw.DATABASE_URL?.trim() || undefined,
+    BLOB_READ_WRITE_TOKEN: raw.BLOB_READ_WRITE_TOKEN?.trim() || undefined,
+    ADMIN_EMAIL: raw.ADMIN_EMAIL?.trim() || undefined,
+    ADMIN_PASSWORD: raw.ADMIN_PASSWORD?.trim() || undefined,
+    ADMIN_SESSION_SECRET: raw.ADMIN_SESSION_SECRET?.trim() || undefined,
   };
 }
 
-export function getPublicSanityEnv(): PublicSanityEnv {
-  return parsePublicSanityEnv({
-    NEXT_PUBLIC_SANITY_PROJECT_ID: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
-    NEXT_PUBLIC_SANITY_DATASET: process.env.NEXT_PUBLIC_SANITY_DATASET,
-    NEXT_PUBLIC_SANITY_API_VERSION: process.env.NEXT_PUBLIC_SANITY_API_VERSION,
+export function getServerEnv(): ServerEnv {
+  if (typeof window !== "undefined") {
+    return {
+      DATABASE_URL: undefined,
+      BLOB_READ_WRITE_TOKEN: undefined,
+      ADMIN_EMAIL: undefined,
+      ADMIN_PASSWORD: undefined,
+      ADMIN_SESSION_SECRET: undefined,
+    };
+  }
+  return parseServerEnv({
+    DATABASE_URL: process.env.DATABASE_URL,
+    BLOB_READ_WRITE_TOKEN: process.env.BLOB_READ_WRITE_TOKEN,
+    ADMIN_EMAIL: process.env.ADMIN_EMAIL,
+    ADMIN_PASSWORD: process.env.ADMIN_PASSWORD,
+    ADMIN_SESSION_SECRET: process.env.ADMIN_SESSION_SECRET,
   });
 }
 
-export function getServerSanityEnv(): ServerSanityEnv {
-  const publicEnv = getPublicSanityEnv();
-  if (typeof window !== "undefined") {
-    return {
-      ...publicEnv,
-      SANITY_API_READ_TOKEN: undefined,
-      SANITY_REVALIDATE_SECRET: undefined,
-    };
-  }
-  const parsed = serverSanityEnvSchema.safeParse(
-    {
-      NEXT_PUBLIC_SANITY_PROJECT_ID: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
-      NEXT_PUBLIC_SANITY_DATASET: process.env.NEXT_PUBLIC_SANITY_DATASET,
-      NEXT_PUBLIC_SANITY_API_VERSION:
-        process.env.NEXT_PUBLIC_SANITY_API_VERSION,
-      SANITY_API_READ_TOKEN: process.env.SANITY_API_READ_TOKEN,
-      SANITY_REVALIDATE_SECRET: process.env.SANITY_REVALIDATE_SECRET,
-    },
-    { jitless: true },
-  );
-  if (parsed.success) {
-    return parsed.data;
-  }
-  return {
-    ...publicEnv,
-    SANITY_API_READ_TOKEN:
-      process.env.SANITY_API_READ_TOKEN?.trim() || undefined,
-    SANITY_REVALIDATE_SECRET:
-      process.env.SANITY_REVALIDATE_SECRET?.trim() || undefined,
-  };
+export function isDatabaseConfigured(
+  envOverride?: Pick<ServerEnv, "DATABASE_URL">,
+): boolean {
+  const url =
+    envOverride !== undefined
+      ? envOverride.DATABASE_URL?.trim()
+      : getServerEnv().DATABASE_URL;
+  return Boolean(url && url.length > 0);
 }
 
-export function isSanityConfigured(
-  envOverride?: Pick<PublicSanityEnv, "NEXT_PUBLIC_SANITY_PROJECT_ID">,
+export function isBlobConfigured(
+  envOverride?: Pick<ServerEnv, "BLOB_READ_WRITE_TOKEN">,
 ): boolean {
-  const projectId =
+  const token =
     envOverride !== undefined
-      ? envOverride.NEXT_PUBLIC_SANITY_PROJECT_ID
-      : getPublicSanityEnv().NEXT_PUBLIC_SANITY_PROJECT_ID;
-  return Boolean(projectId && SANITY_PROJECT_ID_REGEX.test(projectId));
+      ? envOverride.BLOB_READ_WRITE_TOKEN?.trim()
+      : getServerEnv().BLOB_READ_WRITE_TOKEN;
+  return Boolean(token && token.length > 0);
+}
+
+export function isAdminConfigured(
+  envOverride?: Pick<
+    ServerEnv,
+    "ADMIN_EMAIL" | "ADMIN_PASSWORD" | "ADMIN_SESSION_SECRET"
+  >,
+): boolean {
+  const env = envOverride ?? getServerEnv();
+  const email = env.ADMIN_EMAIL?.trim();
+  const password = env.ADMIN_PASSWORD?.trim();
+  const secret = env.ADMIN_SESSION_SECRET?.trim();
+  return Boolean(email && password && secret && secret.length >= 32);
 }
