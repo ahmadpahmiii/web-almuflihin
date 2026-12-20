@@ -88,10 +88,19 @@
 
 ---
 
-## 4. Engineering Discipline
+## 4. Engineering Discipline (`ponytail` + `full-output-enforcement`)
 
-- **Complete Output Only:** Zero stubs, zero `// TODO`, zero `// ...`, zero omitted sections. Every one of the 8 routes, filters, lightboxes, accordions, YouTube click-to-play facade, 4-chapter scroll walkthrough, and 6-field PSB -> WhatsApp form (+ clipboard copy fallback, zero NIK) must be completely implemented.
-- **Keep Code Lean:** Write the minimum clean code that fully solves the task. No unrequested abstractions, unused wrappers, or dead files.
+- **Coding Mode (`ponytail` full):** Write the smallest complete change that solves the task. Reuse existing repo helpers, standard library/platform APIs, and already-installed packages before adding dependencies or abstractions. No unrequested options, wrappers, speculative "for later" code, or dead files.
+- **Shortcuts & Debt (`ponytail-debt`):** Any deliberate shortcut with a known limit gets a one-line comment `shortcut: <the limit>, <when to upgrade>`.
+- **Complete Output Only (`full-output-enforcement`):** Zero stubs, zero `// TODO`, zero `// ...`, zero omitted sections. Every one of the 8 routes, filters, lightboxes, accordions, YouTube click-to-play facade, 4-chapter scroll walkthrough, and 6-field PSB -> WhatsApp form (+ clipboard copy fallback, zero NIK) must be completely implemented.
+- **Modern Web Checks (`modern-web-guidance`):** Before writing custom modals/dialogs, lightboxes, tabs, accordions, forms, date/timezone handling (`Asia/Jakarta`), or CSS scroll/accessibility code, prefer modern native web platform APIs and check best practices (`npx -y modern-web-guidance@latest search "<query>"` when network allows).
+- **Motion Token Discipline (`transitions-ds` + `transitions-polish`):** Match timing to *usage*, not habit:
+  - Asymmetric open/close: modals/dropdowns open `250ms`, close `150ms` (never delay a close or hover-out).
+  - Symmetric reversible states: tabs, accordions, and icon/text swaps share `250ms` (`150ms` for text swaps) both ways.
+  - Stagger: `40ms` per item (`80ms` for a few large items), capping total stagger around `<= 300ms`.
+  - Default surface easing: `cubic-bezier(0.22, 1, 0.36, 1)` (overshoot curves only for entrances, never closes).
+  - Travel distances subtle (`4px` to `12px`); pre-scale subtle (`0.96` to `0.99`); button `:active` press `scale-[0.98]`.
+  - Honor `prefers-reduced-motion` across all component states and scroll effects.
 - **Targeted Unit Tests:** Include clean unit checks (Vitest or Node test runner) for:
   1. PSB Zod schema validation (all 6 fields, zero NIK).
   2. WhatsApp URL builder & `encodeURIComponent` formatting.
@@ -106,13 +115,17 @@
 
 ---
 
-## 5. Mandatory 4-Role Anti-Slop Review Loop & Exit Gate
+## 5. Mandatory Role-to-Skill Mapping & 4-Role Anti-Slop Review Loop
 
-Execute Phase 1 through 4 distinct roles before finalizing:
+Whenever a skill listed below is available in the agent runtime, the assigned role MUST read/follow it. In cloud environments where local `~/.agents/skills/` are absent, follow the rules distilled in Sections 2 to 4 above and `docs/PRD_Pondok_Pesantren_Al_Muflihin.md`.
 
-1. **Role 1: Design System & Mock Architect** — Tailwind v4 `@theme` tokens in `src/app/globals.css`, `next/font/google` setup, `PlaceholderFrame`, motion primitives (`LenisProvider`, `Reveal`, `CampusWalkthroughStory`), and `src/data/mock/` + `src/features/*/{domain,data}` contracts.
-2. **Role 2: UI/UX Developer** — Implements all 8 public routes, interactive states (skeletons, empty states, inline validation errors, lightboxes, YouTube Poster Facade, `:active` push feedback), and passes `pnpm typecheck`, `pnpm lint`, `pnpm test`, and `pnpm build`.
-3. **Role 3: Live Browser UI/UX Tester** — Runs `pnpm dev`, visits every route at **Desktop (`1440×900`)** and **Mobile (`390×844`)**, scrolls through all 4 chapters of the Campus Walkthrough (`04.00 → 21.00`) to verify zoom and scene transitions, tests the 6-field PSB → WhatsApp redirect and *"Salin Format Pendaftaran"* clipboard fallback, confirms `/kontak` Google Maps embed renders cleanly with zero console/CORS errors, and captures screenshots.
-4. **Role 4: Anti-Slop Design & A11y Critic** — Audits live screenshots and DOM against **PRD Section 10 Hard Anti-Slop Design Gate Checklist** (zero gradients, zero heavy shadows, zero em-dashes, zero emojis, hero fit & caps, single-line nav `<= 72px`, eyebrow restraint, zero repeated layouts, contrast `>= 4.5:1`, zero horizontal overflow on `390px`, reduced-motion fallback). Returns any `P0`/`P1` defects to Role 2 for fixes, then re-verifies in the browser.
+| Role | Assigned Skills (Read Before Starting) | Responsibility |
+| :--- | :--- | :--- |
+| **Role 1: Design System & Mock Architect** | `design-taste-frontend`, `minimalist-ui`, `impeccable`, `transitions-ds`, `modern-web-guidance`, `ponytail`, `context7-mcp` | Tailwind v4 `@theme` tokens in `src/app/globals.css`, `next/font/google` setup, `PlaceholderFrame`, motion tokens & primitives (`LenisProvider`, `Reveal`, `CampusWalkthroughStory`), and `src/data/mock/` + `src/features/*/{domain,data}` contracts. |
+| **Role 2: UI/UX Developer (Coding)** | `ponytail` (full), `full-output-enforcement`, `design-taste-frontend`, `minimalist-ui`, `transitions-dev`, `transitions-ds`, `transitions-polish`, `modern-web-guidance`, `context7-mcp` | Implements all 8 public routes with lean, complete code, full interactive states (skeletons, empty states, inline validation errors, lightboxes, YouTube Poster Facade, `:active` push feedback), unit tests, and passes `pnpm typecheck`, `pnpm lint`, `pnpm test`, and `pnpm build`. |
+| **Role 3: Live Browser UI/UX Tester** | `chrome-devtools`, `a11y-debugging` | Runs `pnpm dev`, visits every route at **Desktop (`1440×900`)** and **Mobile (`390×844`)**, scrolls through all 4 chapters of the Campus Walkthrough (`04.00 → 21.00`) to verify zoom and scene transitions, tests the 6-field PSB → WhatsApp redirect and *"Salin Format Pendaftaran"* clipboard fallback, confirms `/kontak` Google Maps embed renders cleanly with zero console/CORS errors, and captures screenshots. |
+| **Role 4: Anti-Slop Design, Code, A11y & Security Critic** | `impeccable` (`critique` / `audit` / `polish`), `design-taste-frontend` (Section 14 Pre-Flight), `transitions-polish`, `a11y-debugging`, `ponytail-review`, `security-audit` (diff review mode) | Audits live screenshots, DOM, and code diff against **PRD Section 10 Hard Anti-Slop Design Gate Checklist** (zero gradients, zero heavy shadows, zero em-dashes, zero emojis, hero fit & caps, single-line nav `<= 72px`, eyebrow restraint, zero repeated layouts, contrast `>= 4.5:1`, zero horizontal overflow on `390px`, reduced-motion fallback), plus `ponytail-review` checks (bugs, missing tests, bloat, edge cases like WIB timezone & URL encoding) and `security-audit` checks (no PII/NIK exposure, safe external links `rel="noopener noreferrer"`, safe embeds). Returns any `P0`/`P1` defects to Role 2 for fixes, then re-verifies in the browser. |
+
+> **Repo-wide audits & PR workflow (on demand only):** Use `ponytail-audit` for full-repo quality audits, `ponytail-debt` to list `shortcut:` comments, `grill-me` / `grilling` to stress-test plans before building, and `ponytail-task-to-pr` only when explicitly invoked by name. Note: `transitions-ui-generation` is optional and must NOT add AI-wireframe gimmicks that clash with Al-Muflihin's Editorial Academic Heritage aesthetic.
 
 **Exit Gate:** Do NOT finish or push the final Phase 1 branch until **0 P0/P1 defects** remain and `pnpm typecheck`, `pnpm lint`, `pnpm test`, and `pnpm build` all pass.
