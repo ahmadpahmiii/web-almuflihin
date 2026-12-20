@@ -11,6 +11,7 @@ import {
   getRelatedWarta,
   getWartaBySlug,
 } from "@/features/warta/data/wartaRepository";
+import { WartaRichBody } from "@/features/warta/ui/WartaRichBody";
 import { formatWibDate } from "@/shared/lib/formatters";
 import { EditorialImageReveal } from "@/shared/motion/EditorialImageReveal";
 import { Badge } from "@/shared/ui/Badge";
@@ -93,48 +94,18 @@ export default async function WartaDetailPage({
                 shotId={article.coverMedia.shotId}
                 aspectRatio={article.coverMedia.aspectRatio}
                 subject={article.coverMedia.subject}
+                src={article.coverMedia.imageUrl}
+                objectPosition={article.coverMedia.objectPosition}
                 aspectClass="aspect-[16/10]"
-                sizes="(min-width: 1024px) 896px, 100vw"
+                sizes="(min-width: 1024px) 896px, 94vw"
                 priority
                 variant="stage"
               />
             </EditorialImageReveal>
           </div>
 
-          <div className="mx-auto mt-10 max-w-[68ch] space-y-6 text-base leading-[1.75] text-ink sm:text-lg">
-            {article.body.map((block, index) => {
-              const key = `${block.type}-${index}`;
-              if (block.type === "heading") {
-                return (
-                  <h2
-                    key={key}
-                    className="pt-4 font-serif text-2xl font-medium tracking-[-0.015em] text-ink sm:text-3xl"
-                  >
-                    {block.text}
-                  </h2>
-                );
-              }
-              if (block.type === "quote") {
-                return (
-                  <blockquote
-                    key={key}
-                    className="rounded-[8px] border border-border border-l-4 border-l-brand bg-surface p-6 font-serif text-xl italic leading-relaxed text-ink"
-                  >
-                    <p>&ldquo;{block.text}&rdquo;</p>
-                    {block.attribution ? (
-                      <footer className="mt-3 font-sans text-sm not-italic text-ink-muted">
-                        {block.attribution}
-                      </footer>
-                    ) : null}
-                  </blockquote>
-                );
-              }
-              return (
-                <p key={key} className="text-ink-muted">
-                  {block.text}
-                </p>
-              );
-            })}
+          <div className="mx-auto mt-10 max-w-[68ch]">
+            <WartaRichBody article={article} />
 
             <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-8">
               <div>

@@ -37,6 +37,9 @@ export function YouTubePosterFacade({ video }: YouTubePosterFacadeProps) {
               shotId={video.thumbnail.shotId}
               aspectRatio={video.thumbnail.aspectRatio}
               subject={video.thumbnail.subject}
+              src={video.thumbnail.imageUrl}
+              objectPosition={video.thumbnail.objectPosition}
+              sizes="(min-width: 1280px) 580px, (min-width: 1024px) 46vw, 94vw"
               aspectClass="aspect-[16/9] h-full w-full"
               hoverZoom
               frameless

@@ -98,6 +98,9 @@ function AgendaCard({ item, isPast = false }: AgendaCardProps) {
             shotId={item.posterMedia.shotId}
             aspectRatio={item.posterMedia.aspectRatio}
             subject={item.posterMedia.subject}
+            src={item.posterMedia.imageUrl}
+            objectPosition={item.posterMedia.objectPosition}
+            sizes="(min-width: 640px) 144px, 94vw"
             aspectClass="aspect-[4/5]"
           />
         </div>

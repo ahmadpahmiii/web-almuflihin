@@ -169,6 +169,9 @@ export default async function HomePage() {
                           shotId={article.coverMedia.shotId}
                           aspectRatio={article.coverMedia.aspectRatio}
                           subject={article.coverMedia.subject}
+                          src={article.coverMedia.imageUrl}
+                          objectPosition={article.coverMedia.objectPosition}
+                          sizes="(min-width: 1280px) 280px, (min-width: 640px) 40vw, 94vw"
                           aspectClass="aspect-[16/10]"
                           hoverZoom
                         />

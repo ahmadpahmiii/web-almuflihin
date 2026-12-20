@@ -9,9 +9,10 @@ const cspDirectives = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${isVercelPreview ? " https://vercel.live" : ""}`,
   `style-src 'self' 'unsafe-inline'${isVercelPreview ? " https://vercel.live" : ""}`,
-  `img-src 'self' blob: data:${isVercelPreview ? " https://vercel.live https://vercel.com" : ""}`,
+  `img-src 'self' blob: data: https://*.public.blob.vercel-storage.com${isVercelPreview ? " https://vercel.live https://vercel.com" : ""}`,
   `font-src 'self'${isVercelPreview ? " https://vercel.live https://assets.vercel.com" : ""}`,
-  `connect-src 'self'${isVercelPreview ? " https://vercel.live wss://ws-us3.pusher.com" : ""}`,
+  `connect-src 'self' https://*.public.blob.vercel-storage.com https://*.blob.vercel-storage.com https://blob.vercel-storage.com https://vercel.com${isVercelPreview ? " https://vercel.live wss://ws-us3.pusher.com" : ""}`,
+  "worker-src 'self' blob:",
   `frame-src 'self' https://www.youtube-nocookie.com https://maps.google.com https://www.google.com${isVercelPreview ? " https://vercel.live" : ""}`,
   "object-src 'none'",
   "base-uri 'self'",
@@ -39,17 +40,40 @@ const securityHeaders = [
       ]),
 ];
 
+const adminNoIndexHeaders = [
+  { key: "X-Robots-Tag", value: "noindex, nofollow" },
+  { key: "Cache-Control", value: "private, no-store" },
+];
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "*.public.blob.vercel-storage.com",
+      },
+    ],
   },
   async headers() {
     return [
       {
         source: "/(.*)",
         headers: securityHeaders,
+      },
+      {
+        source: "/admin",
+        headers: adminNoIndexHeaders,
+      },
+      {
+        source: "/admin/:path*",
+        headers: adminNoIndexHeaders,
+      },
+      {
+        source: "/api/admin/:path*",
+        headers: adminNoIndexHeaders,
       },
     ];
   },

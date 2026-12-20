@@ -551,12 +551,16 @@ function InteractiveCampusFlight({
           const src = resolveImageSrc(scene.media);
           return (
             <div
-              key={scene.media.shotId}
+              key={`${scene.k}-${scene.media.shotId}`}
               ref={(el) => {
                 layerRefs.current[scene.k] = el;
               }}
               data-shot-id={scene.media.shotId}
-              className="invisible absolute inset-0 origin-center opacity-0 will-change-transform"
+              className={
+                scene.k === 0
+                  ? "visible absolute inset-0 origin-center opacity-100 will-change-transform"
+                  : "invisible absolute inset-0 origin-center opacity-0 will-change-transform"
+              }
             >
               {src ? (
                 <div
@@ -571,8 +575,14 @@ function InteractiveCampusFlight({
                     alt={scene.media.alt}
                     fill
                     priority={scene.k === 0}
+                    fetchPriority={scene.k === 0 ? "high" : undefined}
                     loading={scene.k === 0 ? undefined : "eager"}
                     sizes="100vw"
+                    style={
+                      scene.media.objectPosition
+                        ? { objectPosition: scene.media.objectPosition }
+                        : undefined
+                    }
                     className="object-cover"
                     onLoad={(event) => {
                       const img = event.currentTarget;
@@ -1021,6 +1031,8 @@ function StaticReducedMotionHero({
               shotId={panoramaMedia.shotId}
               aspectRatio={panoramaMedia.aspectRatio}
               subject={panoramaMedia.subject}
+              src={panoramaMedia.imageUrl}
+              objectPosition={panoramaMedia.objectPosition}
               aspectClass="aspect-[16/10]"
               priority
               variant="stage"
@@ -1059,6 +1071,8 @@ function StaticReducedMotionHero({
                   shotId={chapter.media.shotId}
                   aspectRatio={chapter.media.aspectRatio}
                   subject={chapter.media.subject}
+                  src={chapter.media.imageUrl}
+                  objectPosition={chapter.media.objectPosition}
                   aspectClass="aspect-[4/3]"
                   variant="stage"
                 />

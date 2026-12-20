@@ -47,8 +47,10 @@ export default async function PendidikanPage() {
                   shotId={pendidikan.headerMedia.shotId}
                   aspectRatio={pendidikan.headerMedia.aspectRatio}
                   subject={pendidikan.headerMedia.subject}
+                  src={pendidikan.headerMedia.imageUrl}
+                  objectPosition={pendidikan.headerMedia.objectPosition}
                   aspectClass="aspect-[16/9]"
-                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  sizes="(min-width: 1280px) 600px, (min-width: 1024px) 48vw, 94vw"
                   priority
                   variant="stage"
                 />

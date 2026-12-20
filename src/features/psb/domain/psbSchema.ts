@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+z.config({ jitless: true });
+
 export const PSB_GENDERS = ["Putra", "Putri"] as const;
 
 export const PSB_EDUCATION_LEVELS = [

@@ -109,6 +109,8 @@ export function WartaListClient({ articles }: WartaListClientProps) {
                     shotId={featuredLead.coverMedia.shotId}
                     aspectRatio={featuredLead.coverMedia.aspectRatio}
                     subject={featuredLead.coverMedia.subject}
+                    src={featuredLead.coverMedia.imageUrl}
+                    objectPosition={featuredLead.coverMedia.objectPosition}
                     aspectClass="aspect-[16/10]"
                     priority
                     hoverZoom
@@ -164,6 +166,8 @@ export function WartaListClient({ articles }: WartaListClientProps) {
                       shotId={article.coverMedia.shotId}
                       aspectRatio={article.coverMedia.aspectRatio}
                       subject={article.coverMedia.subject}
+                      src={article.coverMedia.imageUrl}
+                      objectPosition={article.coverMedia.objectPosition}
                       aspectClass="aspect-[16/10]"
                       hoverZoom
                     />

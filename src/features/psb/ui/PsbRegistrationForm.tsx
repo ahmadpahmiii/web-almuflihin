@@ -59,14 +59,17 @@ export function PsbRegistrationForm({
     event.preventDefault();
     setCopied(false);
 
-    const parsed = psbFormSchema.safeParse({
-      studentName,
-      gender,
-      educationLevel,
-      originSchool,
-      city,
-      guardianName,
-    });
+    const parsed = psbFormSchema.safeParse(
+      {
+        studentName,
+        gender,
+        educationLevel,
+        originSchool,
+        city,
+        guardianName,
+      },
+      { jitless: true },
+    );
 
     if (!parsed.success) {
       const nextErrors: FieldErrors = {};

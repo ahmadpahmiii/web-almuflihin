@@ -384,7 +384,14 @@ export function PillarWipeShowcase({ pillars }: PillarWipeShowcaseProps) {
                             src={photoSrc}
                             alt={pillar.media.alt}
                             fill
-                            sizes="(min-width: 1024px) 46vw, 100vw"
+                            sizes="(min-width: 1280px) 560px, (min-width: 1024px) 45vw, 94vw"
+                            style={
+                              pillar.media.objectPosition
+                                ? {
+                                    objectPosition: pillar.media.objectPosition,
+                                  }
+                                : undefined
+                            }
                             className="object-cover"
                           />
                         </div>
@@ -393,6 +400,8 @@ export function PillarWipeShowcase({ pillars }: PillarWipeShowcaseProps) {
                           shotId={pillar.media.shotId}
                           aspectRatio={pillar.media.aspectRatio}
                           subject={pillar.media.subject}
+                          src={pillar.media.imageUrl}
+                          objectPosition={pillar.media.objectPosition}
                           aspectClass="aspect-[4/3]"
                         />
                       ) : null}

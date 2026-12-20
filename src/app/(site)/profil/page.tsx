@@ -70,8 +70,10 @@ export default async function ProfilPage() {
                   shotId={profil.historyMedia.shotId}
                   aspectRatio={profil.historyMedia.aspectRatio}
                   subject={profil.historyMedia.subject}
+                  src={profil.historyMedia.imageUrl}
+                  objectPosition={profil.historyMedia.objectPosition}
                   aspectClass="aspect-[16/10]"
-                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  sizes="(min-width: 1280px) 600px, (min-width: 1024px) 48vw, 94vw"
                   priority
                   variant="stage"
                   frameless
@@ -225,8 +227,10 @@ export default async function ProfilPage() {
                       shotId={member.media.shotId}
                       aspectRatio={member.media.aspectRatio}
                       subject={member.media.subject}
+                      src={member.media.imageUrl}
+                      objectPosition={member.media.objectPosition}
                       aspectClass="aspect-[3/4]"
-                      sizes="(min-width: 1024px) 30vw, 280px"
+                      sizes="(min-width: 1280px) 360px, (min-width: 1024px) 30vw, 280px"
                     />
                   </EditorialImageReveal>
                 </div>
@@ -254,6 +258,8 @@ export default async function ProfilPage() {
                   shotId={facility.media.shotId}
                   aspectRatio={facility.media.aspectRatio}
                   subject={facility.media.subject}
+                  src={facility.media.imageUrl}
+                  objectPosition={facility.media.objectPosition}
                   aspectClass="aspect-[4/3]"
                   hoverZoom
                 />
