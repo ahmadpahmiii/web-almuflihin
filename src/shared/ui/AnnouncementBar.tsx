@@ -30,24 +30,24 @@ export function AnnouncementBar({
   return (
     <section
       aria-label="Pengumuman penting"
-      className="border-b border-brand/15 bg-brand-soft text-brand"
+      className="relative z-[41] border-b border-white/15 bg-brand text-white"
     >
-      <Container className="flex min-h-10 items-center justify-between gap-3 py-2 text-xs sm:text-sm">
-        <div className="flex min-w-0 items-center gap-2.5">
+      <Container className="flex min-h-9 items-center justify-between gap-2.5 py-1.5 text-xs sm:text-[13px]">
+        <div className="flex min-w-0 items-center gap-2">
           <MegaphoneSimple
-            size={16}
+            size={15}
             weight="regular"
-            className="shrink-0"
+            className="hidden shrink-0 text-[#DCECE4] sm:inline-block"
             aria-hidden="true"
           />
-          <p className="truncate font-medium sm:whitespace-normal">{message}</p>
+          <p className="truncate font-medium text-white/95">{message}</p>
           {ctaLabel && ctaHref ? (
             <Link
               href={ctaHref}
-              className="inline-flex shrink-0 items-center gap-1 font-semibold underline decoration-brand/40 underline-offset-4 transition-colors hover:text-brand-hover"
+              className="inline-flex shrink-0 items-center gap-1 font-semibold text-white underline decoration-white/45 underline-offset-4 transition-colors hover:text-[#DCECE4]"
             >
               <span>{ctaLabel}</span>
-              <ArrowRight size={14} weight="regular" aria-hidden="true" />
+              <ArrowRight size={13} weight="regular" aria-hidden="true" />
             </Link>
           ) : null}
         </div>
@@ -56,9 +56,9 @@ export function AnnouncementBar({
           type="button"
           onClick={() => setDismissed(true)}
           aria-label="Tutup pengumuman"
-          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] text-brand transition-colors hover:bg-brand/10 active:scale-[0.98]"
+          className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px] text-white/85 transition-colors hover:bg-white/15 hover:text-white active:scale-[0.98]"
         >
-          <X size={15} weight="regular" aria-hidden="true" />
+          <X size={14} weight="regular" aria-hidden="true" />
         </button>
       </Container>
     </section>

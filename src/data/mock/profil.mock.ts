@@ -28,6 +28,10 @@ export const PROFIL_MOCK: ProfilPesantren = {
       "Foto lanskap pagi hari halaman utama dan gedung ikonik Pondok Pesantren Al-Muflihin Cirebon dengan pencahayaan alami bersih.",
     alt: "Halaman utama kampus Pondok Pesantren Al-Muflihin Cirebon",
   },
+  courtyardHotspots: [
+    { label: "SERAMBI KAMPUS", u: 0.26, v: 0.44, inTime: 1.78, outTime: 2.38 },
+    { label: "PENDOPO MASJID", u: 0.68, v: 0.36, inTime: 1.88, outTime: 2.38 },
+  ],
   stats: [
     { label: "Sistem TMI Sejak", value: "2003" },
     { label: "Santri Aktif", value: "648", unit: "Santri" },
@@ -57,6 +61,22 @@ export const PROFIL_MOCK: ProfilPesantren = {
           "Masjid Pondok Pesantren Al-Muflihin pada waktu pagi hari dengan suasana jamaah santri dan kedalaman ruang arsitektural.",
         alt: "Suasana pagi di Masjid Pondok Pesantren Al-Muflihin",
       },
+      hotspots: [
+        {
+          label: "HALAQAH HIFDZUL QUR'AN",
+          u: 0.69,
+          v: 0.65,
+          inTime: 2.88,
+          outTime: 3.92,
+        },
+        {
+          label: "ARSITEKTUR MASJID PONDOK",
+          u: 0.76,
+          v: 0.32,
+          inTime: 3.0,
+          outTime: 3.92,
+        },
+      ],
     },
     {
       id: "kelas-tmi",
@@ -77,6 +97,22 @@ export const PROFIL_MOCK: ProfilPesantren = {
           "Kegiatan belajar mengajar kelas TMI dengan santri berseragam rapi dalam sesi bahasa aktif dan kajian kitab kuning.",
         alt: "Kegiatan belajar mengajar di ruang kelas TMI Al-Muflihin",
       },
+      hotspots: [
+        {
+          label: "KELAS TERPADU SMP & MA",
+          u: 0.62,
+          v: 0.54,
+          inTime: 4.5,
+          outTime: 5.55,
+        },
+        {
+          label: "BAHASA ARAB & INGGRIS AKTIF",
+          u: 0.26,
+          v: 0.32,
+          inTime: 4.62,
+          outTime: 5.55,
+        },
+      ],
     },
     {
       id: "tur-asrama",
@@ -97,6 +133,29 @@ export const PROFIL_MOCK: ProfilPesantren = {
           "Koridor dan kamar asrama santri yang rapi dan terang, perpustakaan pondok, serta area belajar bersama yang bersih.",
         alt: "Fasilitas asrama dan ruang belajar santri Pondok Pesantren Al-Muflihin",
       },
+      hotspots: [
+        {
+          label: "KAMAR ASRAMA TERTIB",
+          u: 0.18,
+          v: 0.5,
+          inTime: 6.15,
+          outTime: 7.2,
+        },
+        {
+          label: "RUANG BELAJAR & MUSYRIF 24 JAM",
+          u: 0.38,
+          v: 0.72,
+          inTime: 6.25,
+          outTime: 7.2,
+        },
+        {
+          label: "TAMAN LINGKUNGAN ASRI",
+          u: 0.76,
+          v: 0.46,
+          inTime: 6.35,
+          outTime: 7.2,
+        },
+      ],
     },
     {
       id: "ekskul-kepemimpinan",
@@ -117,6 +176,22 @@ export const PROFIL_MOCK: ProfilPesantren = {
           "Aktivitas sore ekstrakurikuler Pramuka, Taekwondo, latihan pidato Muhadhoroh, dan kegiatan kepemimpinan OSAM.",
         alt: "Kegiatan ekstrakurikuler dan kepemimpinan santri Al-Muflihin",
       },
+      hotspots: [
+        {
+          label: "KEPEMIMPINAN OSAM & PRAMUKA",
+          u: 0.4,
+          v: 0.54,
+          inTime: 7.8,
+          outTime: 8.8,
+        },
+        {
+          label: "MUHADHOROH TIGA BAHASA",
+          u: 0.73,
+          v: 0.54,
+          inTime: 7.92,
+          outTime: 8.8,
+        },
+      ],
     },
   ],
   historyTitle: "Sejarah & Manhaj Pendidikan",

@@ -2,13 +2,14 @@ import {
   ArrowRight,
   CalendarBlank,
   MapPin,
-  Trophy,
 } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import { getBentoPillars } from "@/features/pendidikan/data/pendidikanRepository";
+import { PillarWipeShowcase } from "@/features/pendidikan/ui/PillarWipeShowcase";
 import { getFeaturedPrestasi } from "@/features/prestasi/data/prestasiRepository";
+import { FeaturedPrestasiGrid } from "@/features/prestasi/ui/FeaturedPrestasiGrid";
 import { getProfilPesantren } from "@/features/profil/data/profilRepository";
-import { CampusWalkthroughStory } from "@/features/profil/ui/CampusWalkthroughStory";
+import { CampusFlightHero } from "@/features/profil/ui/CampusFlightHero";
 import { getPsbConfig } from "@/features/psb/data/psbRepository";
 import {
   getAllAgenda,
@@ -21,8 +22,6 @@ import {
   splitAgendaByWib,
 } from "@/shared/lib/formatters";
 import { AnimatedRule } from "@/shared/motion/AnimatedRule";
-import { EditorialImageReveal } from "@/shared/motion/EditorialImageReveal";
-import { HeroEntranceItem } from "@/shared/motion/HeroEntrance";
 import { MetricCounter } from "@/shared/motion/MetricCounter";
 import { Reveal } from "@/shared/motion/Reveal";
 import { Badge } from "@/shared/ui/Badge";
@@ -48,88 +47,19 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* 1. Asymmetric Split Hero */}
+      {/* Zone 1: Full-Bleed Opening + Scroll-Scrubbed 24-Hour Campus Flight */}
+      <CampusFlightHero
+        arabicGreeting={profil.arabicGreeting}
+        panoramaMedia={profil.historyMedia}
+        courtyardMedia={profil.heroMedia}
+        courtyardHotspots={profil.courtyardHotspots}
+        chapters={profil.walkthroughChapters}
+        academicYear={psb.academicYear}
+      />
+
+      {/* Zone 2.1: Inline Typographic Metric Band */}
       <section
-        aria-labelledby="hero-heading"
-        className="flex min-h-[calc(100dvh-72px)] items-start bg-canvas pt-10 pb-14 lg:items-center lg:pt-8 lg:pb-24"
-      >
-        <Container>
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-6">
-              <HeroEntranceItem delay={0}>
-                <p
-                  dir="rtl"
-                  lang="ar"
-                  className="text-left font-arabic text-xl leading-relaxed text-brand sm:text-2xl"
-                >
-                  {profil.arabicGreeting}
-                </p>
-              </HeroEntranceItem>
-
-              <HeroEntranceItem delay={0.07}>
-                <h1
-                  id="hero-heading"
-                  className="mt-4 font-serif text-[2rem] font-medium tracking-[-0.025em] text-ink leading-[1.15] sm:text-5xl lg:text-[3rem] xl:text-[3.5rem]"
-                >
-                  Generasi Shalih,
-                  <br />
-                  <span className="inline-block pb-1 italic leading-[1.15] text-brand">
-                    Cerdas
-                  </span>{" "}
-                  &amp; Berprestasi
-                </h1>
-              </HeroEntranceItem>
-
-              <HeroEntranceItem delay={0.14}>
-                <p className="mt-5 max-w-[48ch] text-base leading-[1.65] text-ink-muted sm:text-lg">
-                  Pendidikan berasrama TMI 6 tahun bermanhaj Darunnajah dan
-                  Gontor di Cirebon: ilmu agama, bahasa aktif, dan karakter
-                  mandiri.
-                </p>
-              </HeroEntranceItem>
-
-              <HeroEntranceItem delay={0.21}>
-                <div className="mt-8 flex flex-wrap items-center gap-3">
-                  <ButtonLink
-                    href="/psb"
-                    variant="primary"
-                    size="lg"
-                    className="group"
-                  >
-                    <span>Daftar PSB</span>
-                    <ArrowRight
-                      size={18}
-                      weight="regular"
-                      aria-hidden="true"
-                      className="transition-transform duration-200 group-hover:translate-x-1"
-                    />
-                  </ButtonLink>
-                  <ButtonLink href="/profil" variant="secondary" size="lg">
-                    Jelajahi Profil
-                  </ButtonLink>
-                </div>
-              </HeroEntranceItem>
-            </div>
-
-            <div className="lg:col-span-6">
-              <EditorialImageReveal immediate delay={0.1}>
-                <PlaceholderFrame
-                  shotId={profil.heroMedia.shotId}
-                  aspectRatio={profil.heroMedia.aspectRatio}
-                  subject={profil.heroMedia.subject}
-                  aspectClass="aspect-[4/3]"
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  priority
-                  variant="stage"
-                />
-              </EditorialImageReveal>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* 2. Inline Typographic Metric Band */}
-      <section
+        id="ringkasan-angka"
         aria-label="Ringkasan angka pesantren"
         className="border-t border-border bg-surface py-12 lg:py-16"
       >
@@ -161,111 +91,14 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* 3. Signature Scroll-Scrubbed 24-Hour Campus Walkthrough */}
-      <CampusWalkthroughStory
-        title={profil.walkthroughTitle}
-        subtitle={profil.walkthroughSubtitle}
-        chapters={profil.walkthroughChapters}
-      />
+      {/* Zone 2.2: Blendy 4-Pillar TMI Interactive Wipe Showcase */}
+      <PillarWipeShowcase pillars={bentoPillars} />
 
-      {/* 4. Asymmetric Bento Grid: Pendidikan TMI */}
+      {/* Zone 2.3: Editorial Prestasi Terbaru + Lightbox */}
       <section
-        aria-labelledby="bento-pendidikan-heading"
-        className="bg-surface py-20 lg:py-28"
-      >
-        <Container>
-          <Reveal>
-            <div className="max-w-2xl">
-              <p className="font-mono text-xs font-medium tracking-[0.08em] text-brand uppercase">
-                Kurikulum Terpadu
-              </p>
-              <h2
-                id="bento-pendidikan-heading"
-                className="mt-3 font-serif text-3xl font-medium tracking-[-0.02em] text-ink md:text-4xl"
-              >
-                Pilar Pendidikan TMI 6 Tahun
-              </h2>
-              <p className="mt-4 max-w-[60ch] text-base leading-[1.65] text-ink-muted">
-                Seluruh aktivitas belajar formal dan pembinaan asrama dirancang
-                saling menguatkan untuk mencetak santri berilmu luas dan
-                berakhlak mulia.
-              </p>
-            </div>
-          </Reveal>
-
-          <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
-            {bentoPillars.map((pillar, index) => {
-              const spanClass =
-                index === 0
-                  ? "lg:col-span-7"
-                  : index === 1
-                    ? "lg:col-span-5"
-                    : "lg:col-span-6";
-
-              return (
-                <Reveal
-                  key={pillar.id}
-                  delay={index * 0.05}
-                  className={spanClass}
-                >
-                  <article className="group flex h-full flex-col rounded-[8px] border border-border bg-canvas p-6 transition-colors duration-200 hover:border-border-strong sm:p-7">
-                    {pillar.media ? (
-                      <EditorialImageReveal
-                        delay={index * 0.06}
-                        className="mb-6"
-                      >
-                        <PlaceholderFrame
-                          shotId={pillar.media.shotId}
-                          aspectRatio={pillar.media.aspectRatio}
-                          subject={pillar.media.subject}
-                          aspectClass={
-                            index === 0 ? "aspect-[16/9]" : "aspect-[4/3]"
-                          }
-                          hoverZoom
-                        />
-                      </EditorialImageReveal>
-                    ) : null}
-
-                    <div className="flex flex-1 flex-col">
-                      <p className="font-mono text-xs font-medium text-brand">
-                        {pillar.highlight}
-                      </p>
-                      <h3 className="mt-2.5 font-serif text-2xl font-medium tracking-[-0.015em] text-ink">
-                        {pillar.title}
-                      </h3>
-                      <p className="mt-2.5 max-w-[54ch] text-sm leading-[1.65] text-ink-muted sm:text-base">
-                        {pillar.description}
-                      </p>
-                    </div>
-                  </article>
-                </Reveal>
-              );
-            })}
-          </div>
-
-          <div className="mt-10">
-            <ButtonLink
-              href="/pendidikan"
-              variant="secondary"
-              size="md"
-              className="group"
-            >
-              <span>Lihat Kurikulum TMI</span>
-              <ArrowRight
-                size={16}
-                weight="regular"
-                aria-hidden="true"
-                className="transition-transform duration-200 group-hover:translate-x-1"
-              />
-            </ButtonLink>
-          </div>
-        </Container>
-      </section>
-
-      {/* 5. Editorial Horizontal List: Prestasi Terbaru */}
-      <section
+        id="prestasi"
         aria-labelledby="prestasi-heading"
-        className="border-t border-border bg-canvas py-20 lg:py-28"
+        className="border-t border-border bg-surface py-20 lg:py-28"
       >
         <Container>
           <Reveal>
@@ -283,46 +116,7 @@ export default async function HomePage() {
             </div>
           </Reveal>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {featuredPrestasi.map((item, index) => (
-              <Reveal key={item.id} delay={index * 0.05}>
-                <article className="group flex h-full flex-col rounded-[8px] border border-border bg-surface p-5 transition-colors duration-200 hover:border-border-strong">
-                  <PlaceholderFrame
-                    shotId={item.media.shotId}
-                    aspectRatio={item.media.aspectRatio}
-                    subject={item.media.subject}
-                    aspectClass="aspect-[4/3]"
-                    hoverZoom
-                  />
-
-                  <div className="mt-5 flex flex-wrap items-center gap-2">
-                    <Badge tone="brand">{item.level}</Badge>
-                    <span className="font-mono text-xs text-ink-subtle tabular-nums">
-                      {formatWibShortDate(item.achievedAt)}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-3 font-serif text-xl font-medium leading-snug tracking-[-0.015em] text-ink">
-                    {item.title}
-                  </h3>
-
-                  <p className="mt-2 flex items-start gap-2 text-sm text-ink-muted">
-                    <Trophy
-                      size={16}
-                      weight="regular"
-                      className="mt-0.5 shrink-0 text-brand"
-                      aria-hidden="true"
-                    />
-                    <span>{item.recipientName}</span>
-                  </p>
-
-                  <p className="mt-1 text-xs text-ink-subtle">
-                    {item.eventName} · {item.location}
-                  </p>
-                </article>
-              </Reveal>
-            ))}
-          </div>
+          <FeaturedPrestasiGrid items={featuredPrestasi} />
 
           <div className="mt-10">
             <ButtonLink href="/prestasi" variant="secondary" size="md">
@@ -333,10 +127,11 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* 6. Split Feed: Warta Terbaru (7 cols) + Agenda Terdekat (5 cols) */}
+      {/* Zone 2.4: Split Feed: Warta Terbaru (7 cols) + Agenda Terdekat (5 cols) */}
       <section
+        id="warta-agenda"
         aria-labelledby="warta-agenda-heading"
-        className="border-t border-border bg-surface py-20 lg:py-28"
+        className="border-t border-border bg-canvas py-20 lg:py-28"
       >
         <Container>
           <Reveal>
@@ -366,7 +161,7 @@ export default async function HomePage() {
                 {latestWarta.map((article) => (
                   <article
                     key={article.id}
-                    className="group grid grid-cols-1 gap-5 rounded-[8px] border border-border bg-canvas p-4 transition-colors duration-200 hover:border-border-strong sm:grid-cols-12 sm:items-center sm:p-5"
+                    className="group grid grid-cols-1 gap-5 rounded-[8px] border border-border bg-surface p-4 transition-colors duration-200 hover:border-border-strong sm:grid-cols-12 sm:items-center sm:p-5"
                   >
                     <div className="sm:col-span-5">
                       <Link href={`/warta/${article.slug}`} className="block">
@@ -417,9 +212,9 @@ export default async function HomePage() {
                     return (
                       <article
                         key={agenda.id}
-                        className="flex gap-4 rounded-[8px] border border-border bg-canvas p-4"
+                        className="flex gap-4 rounded-[8px] border border-border bg-surface p-4"
                       >
-                        <div className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-[6px] border border-border bg-surface text-center">
+                        <div className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-[6px] border border-border bg-canvas text-center">
                           <span className="font-mono text-xl font-medium leading-none text-brand tabular-nums">
                             {dateParts.day}
                           </span>
@@ -473,8 +268,9 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* 7. Architectural PSB Conversion Band (Deep Forest #133A2C) */}
+      {/* Zone 2.5: Architectural PSB Conversion Band (Deep Forest #133A2C) */}
       <section
+        id="cta-psb"
         aria-labelledby="cta-psb-heading"
         className="bg-brand py-20 text-white lg:py-24"
       >

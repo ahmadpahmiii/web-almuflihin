@@ -53,9 +53,14 @@ export interface DailyScheduleItem {
 
 export interface BentoPillar {
   id: string;
+  tabLabel?: string;
+  metaLabel?: string;
+  watermark?: string;
+  surfaceTint?: string;
   title: string;
   description: string;
   highlight: string;
+  highlights?: string[];
   media?: PendidikanMediaSlot;
 }
 

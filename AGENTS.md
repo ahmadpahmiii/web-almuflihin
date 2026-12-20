@@ -49,7 +49,9 @@
 
 - **Design Read:** Editorial Academic Heritage web profile for Indonesian parents (*calon wali santri*) and prospective santri of Pondok Pesantren Al-Muflihin (Cirebon).
 - **Dials:** `DESIGN_VARIANCE: 6` · `MOTION_INTENSITY: 7` · `VISUAL_DENSITY: 3`.
-- **ZERO GRADIENTS:** No `linear-gradient`, `radial-gradient`, `conic-gradient`, mesh blobs, or gradient overlays anywhere in CSS or SVG. Flat architectural surfaces only.
+- **ZERO GRADIENTS (Scoped Zone 1 / Zone 2 Boundary):**
+  - **Zone 1 (Beranda `/` Opening & 24-Hour Campus Flight Stage ONLY):** Permits full-bleed architectural photography with top/bottom/right edge-only protective legibility scrims (`rgba(11, 33, 25, 0.56)` fading cleanly to transparent across the middle viewport), translucent architectural hotspot pins (`rgba(11, 33, 25, 0.78)`), a subtle closing vertical hairline trace, and an adaptive transparent-to-light navbar on `/`.
+  - **Zone 2 (Lower Beranda & All 7 Secondary Routes `/profil`, `/pendidikan`, `/prestasi`, `/warta`, `/galeri`, `/psb`, `/kontak`):** Strict **ZERO GRADIENTS** (`linear-gradient`, `radial-gradient`, `conic-gradient`, mesh blobs banned), zero heavy drop shadows, zero text pills overlaid on content photos, and flat architectural surfaces only.
 - **Light Editorial-Only Theme Lock:**
   - Canvas: `#FAFAF9` (`--color-canvas`)
   - Surface: `#FFFFFF` (`--color-surface`)
@@ -75,7 +77,7 @@
   - **No split-header bloat** (no left big headline + right small explainer paragraph as section headers; use vertical stack).
   - **No 18-row `divide-y` list dumps** (use categorized tab groups or cards).
   - **Bento cell count matches item count exactly** (zero blank tiles).
-  - **No text pills or decorative labels overlaid on photos.**
+  - **No text pills or decorative labels overlaid on photos** (outside Zone 1's calibrated architectural hotspot pins).
   - **No decorative scroll cues** (`Scroll`, `↓ scroll`), section-numbering eyebrows (`00 / INDEX`), version footers, or decorative dots.
 - **Visual Slots (`PlaceholderFrame`):**
   - Every image/video slot uses a dignified architectural `PlaceholderFrame` displaying the exact **Shot ID**, **Aspect Ratio**, and **Subject Guide** from **PRD Section 12** (with subtle architectural framing so scroll-zoom and parallax read clearly before real photography arrives).

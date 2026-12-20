@@ -13,6 +13,7 @@
       "!node_modules",
       "!.gemini",
       "!docs",
+      "!public/preview",
       "!*.md"
     ]
   },

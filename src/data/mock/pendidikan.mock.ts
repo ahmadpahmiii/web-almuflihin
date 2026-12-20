@@ -45,10 +45,19 @@ export const PENDIDIKAN_MOCK: PendidikanData = {
   bentoPillars: [
     {
       id: "pillar-tahfidz",
+      tabLabel: "01 Tahfidz & Ibadah",
+      metaLabel: "Pilar 01 · Al-Qur'an & Ibadah",
+      watermark: "QUR'AN",
+      surfaceTint: "#FFFFFF",
       title: "Hifdzul Qur'an & Pembinaan Ibadah",
       description:
-        "Program tahsin dan tahfidz harian terstruktur setiap usai Subuh dan Maghrib dengan bimbingan musyrif bersanad.",
+        "Program tahsin dan tahfidz harian terstruktur setiap usai Subuh dan Maghrib dengan bimbingan musyrif bersanad di lingkungan masjid pondok.",
       highlight: "Halaqah rutin dua kali sehari",
+      highlights: [
+        "Halaqah rutin dua kali sehari usai Subuh dan Maghrib",
+        "Perbaikan makharijul huruf dan setoran talaqqi bersanad",
+        "Pembiasaan qiyamul lail, shalat berjamaah, dan adab harian",
+      ],
       media: {
         shotId: "PROG-01",
         aspectRatio: "16:9",
@@ -59,10 +68,19 @@ export const PENDIDIKAN_MOCK: PendidikanData = {
     },
     {
       id: "pillar-bahasa",
+      tabLabel: "02 Bahasa Aktif",
+      metaLabel: "Pilar 02 · Dwibahasa Harian",
+      watermark: "LUGHAH",
+      surfaceTint: "#EAF2EE",
       title: "Bahasa Arab & Inggris Aktif",
       description:
-        "Lingkungan dwibahasa harian, pemberian kosakata pagi (Mufradat), dan latihan pidato tiga bahasa (Muhadhoroh).",
+        "Lingkungan komunikasi dwibahasa harian, pengayaan kosakata pagi (Mufradat dan Vocab), serta latihan pidato tiga bahasa (Muhadhoroh).",
       highlight: "Wajib komunikasi harian dwibahasa",
+      highlights: [
+        "Wajib komunikasi harian Bahasa Arab dan Bahasa Inggris",
+        "Pemberian Mufradat dan Vocab setiap pagi di asrama",
+        "Latihan retorika dan pidato tiga bahasa (Muhadhoroh)",
+      ],
       media: {
         shotId: "PROG-02",
         aspectRatio: "4:3",
@@ -73,17 +91,49 @@ export const PENDIDIKAN_MOCK: PendidikanData = {
     },
     {
       id: "pillar-tmi",
+      tabLabel: "03 Kurikulum TMI",
+      metaLabel: "Pilar 03 · Tarbiyatul Mu'allimin al-Islamiyah",
+      watermark: "MANHAJ",
+      surfaceTint: "#F3F4F2",
       title: "Kurikulum TMI 6 Tahun Terpadu",
       description:
-        "Menggabungkan materi pesantren bermanhaj Darunnajah dan Gontor dengan mata pelajaran umum setara SMP dan MA.",
+        "Menggabungkan materi kepesantrenan bermanhaj Darunnajah dan Gontor dengan pendidikan formal setara SMP/MTs serta SMA/MA yang diakui negara.",
       highlight: "Ijazah TMI serta kesetaraan formal",
+      highlights: [
+        "Manhaj terpadu Darunnajah dan Pondok Modern Gontor",
+        "Ijazah TMI serta kesetaraan formal SMP/MTs dan SMA/MA",
+        "Kajian kitab kuning (Turats), sains, dan ujian lisan Syafahi",
+      ],
+      media: {
+        shotId: "FASILITAS-01",
+        aspectRatio: "4:3",
+        subject:
+          "Perpustakaan kitab turats dan ruang baca tenang Pondok Pesantren Al-Muflihin.",
+        alt: "Perpustakaan kitab turats dan ruang baca TMI Al-Muflihin",
+      },
     },
     {
       id: "pillar-kepemimpinan",
+      tabLabel: "04 Kepemimpinan",
+      metaLabel: "Pilar 04 · Kaderisasi & Kemandirian",
+      watermark: "QADAH",
+      surfaceTint: "#EDEBE4",
       title: "Kaderisasi Kepemimpinan & PPM",
       description:
-        "Santri akhir TMI ditempa lewat amanah OSAM, latihan mengajar (Micro Teaching), dan pengabdian masyarakat.",
+        "Santri ditempa menjadi pribadi berdikari melalui amanah pengurus OSAM, latihan mengajar (Micro Teaching), ekstrakurikuler, dan pengabdian masyarakat.",
       highlight: "Praktik kepemimpinan nyata 24 jam",
+      highlights: [
+        "Amanah kepemimpinan harian lewat Organisasi Santri (OSAM)",
+        "Praktik mengajar terbimbing (Amaliyatut Tadris) kelas akhir",
+        "Pramuka, Taekwondo, seni Islami, dan Pengabdian Masyarakat",
+      ],
+      media: {
+        shotId: "FASILITAS-02",
+        aspectRatio: "4:3",
+        subject:
+          "Lapangan olahraga dan pendopo serbaguna kegiatan kepemimpinan santri Al-Muflihin.",
+        alt: "Lapangan olahraga dan pendopo kegiatan kepemimpinan santri Al-Muflihin",
+      },
     },
   ],
   featuredPrograms: [

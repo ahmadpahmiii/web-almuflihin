@@ -12,6 +12,14 @@ export interface StatItem {
   unit?: string;
 }
 
+export interface WalkthroughHotspot {
+  label: string;
+  u: number;
+  v: number;
+  inTime: number;
+  outTime: number;
+}
+
 export interface WalkthroughChapter {
   id: string;
   sceneNumber: string;
@@ -20,6 +28,8 @@ export interface WalkthroughChapter {
   description: string;
   highlights: string[];
   media: MediaSlot;
+  hotspots?: WalkthroughHotspot[];
+  transitionClipUrl?: string;
 }
 
 export interface PancaJiwaItem {
@@ -63,6 +73,7 @@ export interface ProfilPesantren {
   shortSummary: string;
   foundedYear: number;
   heroMedia: MediaSlot;
+  courtyardHotspots?: WalkthroughHotspot[];
   stats: StatItem[];
   walkthroughTitle: string;
   walkthroughSubtitle: string;

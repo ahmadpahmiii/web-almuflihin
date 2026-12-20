@@ -28,3 +28,9 @@ pnpm-debug.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# vercel
+.vercel
+
+# temporary local preview mockups
+public/preview/

@@ -54,6 +54,7 @@ export default async function PsbPage() {
 
       {/* 2. 3-Column Gelombang Timeline */}
       <section
+        id="gelombang"
         aria-labelledby="gelombang-heading"
         className="bg-surface py-16 lg:py-24"
       >

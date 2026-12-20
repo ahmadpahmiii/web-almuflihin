@@ -10,6 +10,7 @@ import {
   DURATION_OPEN,
   EASE_EDITORIAL,
 } from "@/shared/motion/tokens";
+import { useZone1 } from "@/shared/motion/Zone1Context";
 import { ButtonLink } from "./Button";
 import { Container } from "./Container";
 
@@ -27,6 +28,7 @@ export function Navbar() {
   const [openPath, setOpenPath] = useState<string | null>(null);
   const mobileOpen = openPath === pathname;
   const prefersReducedMotion = useReducedMotion();
+  const { isCinematicHome, inZone1 } = useZone1();
 
   // Close mobile drawer on Escape
   useEffect(() => {
@@ -46,7 +48,16 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 h-[72px] border-b border-border bg-canvas">
+    <header
+      data-zone1={inZone1 ? "true" : "false"}
+      className={`sticky top-0 z-40 h-[72px] border-b transition-[background-color,border-color,color] duration-200 ${
+        isCinematicHome ? "-mb-[72px]" : ""
+      } ${
+        inZone1
+          ? "border-white/15 bg-brand-deep/35 text-white backdrop-blur-[8px]"
+          : "border-border bg-canvas text-ink"
+      }`}
+    >
       <Container className="flex h-full items-center justify-between gap-4">
         <Link
           href="/"
@@ -55,15 +66,27 @@ export function Navbar() {
           <span
             title="BRAND-01: Logo Pondok Pesantren Al-Muflihin"
             aria-hidden="true"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] border border-brand/20 bg-brand font-serif text-sm font-semibold tracking-tight text-white"
+            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] border font-serif text-sm font-semibold tracking-tight transition-colors ${
+              inZone1
+                ? "border-white/25 bg-white/15 text-white"
+                : "border-brand/20 bg-brand text-white"
+            }`}
           >
             AM
           </span>
           <span className="flex flex-col leading-tight">
-            <span className="whitespace-nowrap font-serif text-lg font-semibold tracking-[-0.02em] text-ink">
+            <span
+              className={`whitespace-nowrap font-serif text-lg font-semibold tracking-[-0.02em] transition-colors ${
+                inZone1 ? "text-white" : "text-ink"
+              }`}
+            >
               Al-Muflihin
             </span>
-            <span className="hidden whitespace-nowrap text-[11px] text-ink-subtle sm:block">
+            <span
+              className={`hidden whitespace-nowrap text-[11px] transition-colors sm:block ${
+                inZone1 ? "text-white/75" : "text-ink-subtle"
+              }`}
+            >
               Cirebon
             </span>
           </span>
@@ -81,9 +104,13 @@ export function Navbar() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={`whitespace-nowrap rounded-[6px] px-3.5 py-2 text-sm font-medium transition-colors ${
-                  active
-                    ? "bg-brand-soft text-brand"
-                    : "text-ink-muted hover:bg-surface-subtle hover:text-ink"
+                  inZone1
+                    ? active
+                      ? "bg-white/20 text-white"
+                      : "text-white/85 hover:bg-white/12 hover:text-white"
+                    : active
+                      ? "bg-brand-soft text-brand"
+                      : "text-ink-muted hover:bg-surface-subtle hover:text-ink"
                 }`}
               >
                 {item.label}
@@ -93,7 +120,11 @@ export function Navbar() {
         </nav>
 
         <div className="hidden shrink-0 items-center lg:flex">
-          <ButtonLink href="/psb" size="sm" variant="primary">
+          <ButtonLink
+            href="/psb"
+            size="sm"
+            variant={inZone1 ? "inverse" : "primary"}
+          >
             Daftar PSB
           </ButtonLink>
         </div>
@@ -106,7 +137,11 @@ export function Navbar() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav-drawer"
           aria-label={mobileOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-[6px] border border-border bg-surface text-ink transition-colors hover:border-border-strong hover:bg-surface-subtle active:scale-[0.98] lg:hidden"
+          className={`inline-flex h-10 w-10 items-center justify-center rounded-[6px] border transition-colors active:scale-[0.98] lg:hidden ${
+            inZone1
+              ? "border-white/25 bg-white/12 text-white hover:bg-white/20"
+              : "border-border bg-surface text-ink hover:border-border-strong hover:bg-surface-subtle"
+          }`}
         >
           {mobileOpen ? (
             <X size={20} weight="regular" aria-hidden="true" />

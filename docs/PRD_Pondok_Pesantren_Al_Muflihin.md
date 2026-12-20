@@ -122,8 +122,10 @@ To enforce the **Section-Layout-Repetition Ban** (never repeating the same layou
 - **`MOTION_INTENSITY: 7`** — Scroll-scrubbed campus walkthrough, calm parallax, shared-layout tabs, tactile interactions; strictly motivated and `60fps` GPU-safe.
 - **`VISUAL_DENSITY: 3`** — Generous macro-whitespace (`py-20` to `py-28` on desktop), calm institutional authority, zero cluttered dashboards.
 
-### 4.2 Absolute Negative Constraints (Banned Elements)
-1. **ZERO Gradients:** No `linear-gradient`, `radial-gradient`, `conic-gradient`, mesh blobs, or gradient text anywhere in CSS or SVG.
+### 4.2 Absolute Negative Constraints (Banned Elements & Scoped Zone Boundary)
+1. **Scoped Zone 1 / Zone 2 Boundary (Approved Hybrid Editorial-Cinematic Lock):**
+   - **Zone 1 (Beranda `/` Full-Bleed Opening & 24-Hour Campus Flight Stage ONLY):** Permits edge-only protective legibility scrims (`rgba(11, 33, 25, 0.56)` fading cleanly to transparent across the center photo), translucent architectural hotspot tags (`rgba(11, 33, 25, 0.78)`), and a single adaptive transparent-to-light navbar transition on `/`.
+   - **Zone 2 (Lower Beranda & All 7 Secondary Routes):** **ZERO Gradients** (`linear-gradient`, `radial-gradient`, `conic-gradient`, mesh blobs banned), zero text overlaid on content photos, and flat architectural surfaces only.
 2. **No Generic AI Palette:** Rejects both the draft's neon-gold/dark-emerald AI template AND the cliché beige-brass-espresso (`#FAF8F4` / `#B08D57`) default.
 3. **Page Theme Lock (Light Editorial-Only):** Single cohesive light surface system across all routes—no jarring mid-scroll full-dark mode switches (only the single closing PSB CTA band and footer use solid Deep Forest `#133A2C` as an intentional institutional anchor).
 4. **No Heavy Shadows or Glassmorphism Soup:** No `shadow-md`, `shadow-lg`, `shadow-xl`. Surfaces separate via crisp `1px solid #E4E6E3` hairline borders and surface value shifts.
