@@ -151,7 +151,7 @@ export function PrestasiGalleryClient({ items }: PrestasiGalleryClientProps) {
               <button
                 type="button"
                 onClick={() => setSelectedItem(item)}
-                className="group block w-full text-left rounded-[8px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                className="group block w-full rounded-[8px] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 aria-label={`Lihat detail dokumentasi ${item.title}`}
               >
                 <PlaceholderFrame
@@ -159,6 +159,7 @@ export function PrestasiGalleryClient({ items }: PrestasiGalleryClientProps) {
                   aspectRatio={item.media.aspectRatio}
                   subject={item.media.subject}
                   aspectClass="aspect-[4/3]"
+                  hoverZoom
                   className="transition-colors group-hover:border-brand/50"
                 />
               </button>

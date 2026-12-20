@@ -4,6 +4,7 @@ import { getPendidikanData } from "@/features/pendidikan/data/pendidikanReposito
 import type { SchedulePeriod } from "@/features/pendidikan/domain/types";
 import { ExtracurricularFilter } from "@/features/pendidikan/ui/ExtracurricularFilter";
 import { ProgramTabs } from "@/features/pendidikan/ui/ProgramTabs";
+import { EditorialImageReveal } from "@/shared/motion/EditorialImageReveal";
 import { Badge } from "@/shared/ui/Badge";
 import { Container } from "@/shared/ui/Container";
 import { PlaceholderFrame } from "@/shared/ui/PlaceholderFrame";
@@ -41,13 +42,17 @@ export default async function PendidikanPage() {
               </p>
             </div>
             <div className="lg:col-span-6">
-              <PlaceholderFrame
-                shotId={pendidikan.headerMedia.shotId}
-                aspectRatio={pendidikan.headerMedia.aspectRatio}
-                subject={pendidikan.headerMedia.subject}
-                aspectClass="aspect-[16/9]"
-                variant="stage"
-              />
+              <EditorialImageReveal immediate delay={0.08}>
+                <PlaceholderFrame
+                  shotId={pendidikan.headerMedia.shotId}
+                  aspectRatio={pendidikan.headerMedia.aspectRatio}
+                  subject={pendidikan.headerMedia.subject}
+                  aspectClass="aspect-[16/9]"
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  priority
+                  variant="stage"
+                />
+              </EditorialImageReveal>
             </div>
           </div>
         </Container>

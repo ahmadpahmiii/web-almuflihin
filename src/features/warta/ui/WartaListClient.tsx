@@ -102,7 +102,7 @@ export function WartaListClient({ articles }: WartaListClientProps) {
         <div className="mt-10 space-y-8">
           {/* Featured Lead Story */}
           {featuredLead ? (
-            <article className="grid grid-cols-1 items-center gap-8 rounded-[8px] border border-border bg-surface p-6 sm:p-8 lg:grid-cols-12">
+            <article className="group grid grid-cols-1 items-center gap-8 rounded-[8px] border border-border bg-surface p-6 transition-colors duration-200 hover:border-border-strong sm:p-8 lg:grid-cols-12">
               <div className="lg:col-span-7">
                 <Link href={`/warta/${featuredLead.slug}`} className="block">
                   <PlaceholderFrame
@@ -110,6 +110,8 @@ export function WartaListClient({ articles }: WartaListClientProps) {
                     aspectRatio={featuredLead.coverMedia.aspectRatio}
                     subject={featuredLead.coverMedia.subject}
                     aspectClass="aspect-[16/10]"
+                    priority
+                    hoverZoom
                     variant="stage"
                   />
                 </Link>
@@ -155,7 +157,7 @@ export function WartaListClient({ articles }: WartaListClientProps) {
               {restArticles.map((article) => (
                 <article
                   key={article.id}
-                  className="flex h-full flex-col rounded-[8px] border border-border bg-surface p-5"
+                  className="group flex h-full flex-col rounded-[8px] border border-border bg-surface p-5 transition-colors duration-200 hover:border-border-strong"
                 >
                   <Link href={`/warta/${article.slug}`} className="block">
                     <PlaceholderFrame
@@ -163,6 +165,7 @@ export function WartaListClient({ articles }: WartaListClientProps) {
                       aspectRatio={article.coverMedia.aspectRatio}
                       subject={article.coverMedia.subject}
                       aspectClass="aspect-[16/10]"
+                      hoverZoom
                     />
                   </Link>
                   <div className="mt-4 flex flex-wrap items-center gap-2">

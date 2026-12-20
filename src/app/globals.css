@@ -63,6 +63,12 @@
   button {
     text-underline-offset: 4px;
   }
+
+  input,
+  textarea,
+  select {
+    caret-color: var(--color-brand);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

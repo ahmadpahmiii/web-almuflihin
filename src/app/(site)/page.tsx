@@ -20,6 +20,10 @@ import {
   getWibDateParts,
   splitAgendaByWib,
 } from "@/shared/lib/formatters";
+import { AnimatedRule } from "@/shared/motion/AnimatedRule";
+import { EditorialImageReveal } from "@/shared/motion/EditorialImageReveal";
+import { HeroEntranceItem } from "@/shared/motion/HeroEntrance";
+import { MetricCounter } from "@/shared/motion/MetricCounter";
 import { Reveal } from "@/shared/motion/Reveal";
 import { Badge } from "@/shared/ui/Badge";
 import { ButtonLink } from "@/shared/ui/Button";
@@ -47,55 +51,78 @@ export default async function HomePage() {
       {/* 1. Asymmetric Split Hero */}
       <section
         aria-labelledby="hero-heading"
-        className="bg-canvas flex min-h-[calc(100dvh-72px)] items-start pt-10 pb-16 lg:min-h-[100dvh] lg:items-center lg:pt-16 lg:pb-24"
+        className="flex min-h-[calc(100dvh-72px)] items-start bg-canvas pt-10 pb-14 lg:items-center lg:pt-8 lg:pb-24"
       >
         <Container>
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-7">
-              <p
-                dir="rtl"
-                lang="ar"
-                className="text-left font-arabic text-xl leading-relaxed text-brand sm:text-2xl"
-              >
-                {profil.arabicGreeting}
-              </p>
+            <div className="lg:col-span-6">
+              <HeroEntranceItem delay={0}>
+                <p
+                  dir="rtl"
+                  lang="ar"
+                  className="text-left font-arabic text-xl leading-relaxed text-brand sm:text-2xl"
+                >
+                  {profil.arabicGreeting}
+                </p>
+              </HeroEntranceItem>
 
-              <h1
-                id="hero-heading"
-                className="mt-4 font-serif text-[2rem] font-medium tracking-[-0.025em] text-ink leading-[1.15] sm:text-5xl lg:text-[3.25rem] xl:text-6xl"
-              >
-                Generasi Shalih,
-                <br />
-                <span className="inline-block pb-1 italic leading-[1.15] text-brand">
-                  Cerdas
-                </span>{" "}
-                &amp; Berprestasi
-              </h1>
+              <HeroEntranceItem delay={0.07}>
+                <h1
+                  id="hero-heading"
+                  className="mt-4 font-serif text-[2rem] font-medium tracking-[-0.025em] text-ink leading-[1.15] sm:text-5xl lg:text-[3rem] xl:text-[3.5rem]"
+                >
+                  Generasi Shalih,
+                  <br />
+                  <span className="inline-block pb-1 italic leading-[1.15] text-brand">
+                    Cerdas
+                  </span>{" "}
+                  &amp; Berprestasi
+                </h1>
+              </HeroEntranceItem>
 
-              <p className="mt-5 max-w-[50ch] text-base leading-[1.65] text-ink-muted sm:text-lg">
-                Pendidikan berasrama TMI 6 tahun bermanhaj Darunnajah dan Gontor
-                di Cirebon: ilmu agama, bahasa aktif, dan karakter mandiri.
-              </p>
+              <HeroEntranceItem delay={0.14}>
+                <p className="mt-5 max-w-[48ch] text-base leading-[1.65] text-ink-muted sm:text-lg">
+                  Pendidikan berasrama TMI 6 tahun bermanhaj Darunnajah dan
+                  Gontor di Cirebon: ilmu agama, bahasa aktif, dan karakter
+                  mandiri.
+                </p>
+              </HeroEntranceItem>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <ButtonLink href="/psb" variant="primary" size="lg">
-                  <span>Daftar PSB</span>
-                  <ArrowRight size={18} weight="regular" aria-hidden="true" />
-                </ButtonLink>
-                <ButtonLink href="/profil" variant="secondary" size="lg">
-                  Jelajahi Profil
-                </ButtonLink>
-              </div>
+              <HeroEntranceItem delay={0.21}>
+                <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <ButtonLink
+                    href="/psb"
+                    variant="primary"
+                    size="lg"
+                    className="group"
+                  >
+                    <span>Daftar PSB</span>
+                    <ArrowRight
+                      size={18}
+                      weight="regular"
+                      aria-hidden="true"
+                      className="transition-transform duration-200 group-hover:translate-x-1"
+                    />
+                  </ButtonLink>
+                  <ButtonLink href="/profil" variant="secondary" size="lg">
+                    Jelajahi Profil
+                  </ButtonLink>
+                </div>
+              </HeroEntranceItem>
             </div>
 
-            <div className="lg:col-span-5">
-              <PlaceholderFrame
-                shotId={profil.heroMedia.shotId}
-                aspectRatio={profil.heroMedia.aspectRatio}
-                subject={profil.heroMedia.subject}
-                aspectClass="aspect-[4/3]"
-                variant="stage"
-              />
+            <div className="lg:col-span-6">
+              <EditorialImageReveal immediate delay={0.1}>
+                <PlaceholderFrame
+                  shotId={profil.heroMedia.shotId}
+                  aspectRatio={profil.heroMedia.aspectRatio}
+                  subject={profil.heroMedia.subject}
+                  aspectClass="aspect-[4/3]"
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  priority
+                  variant="stage"
+                />
+              </EditorialImageReveal>
             </div>
           </div>
         </Container>
@@ -121,7 +148,7 @@ export default async function HomePage() {
               >
                 <dt className="text-sm text-ink-muted">{stat.label}</dt>
                 <dd className="mt-1.5 flex items-baseline gap-2 font-serif text-3xl font-medium tracking-[-0.02em] text-ink tabular-nums sm:text-4xl">
-                  <span>{stat.value}</span>
+                  <MetricCounter value={stat.value} />
                   {stat.unit ? (
                     <span className="font-sans text-sm font-normal text-ink-subtle">
                       {stat.unit}
@@ -181,9 +208,12 @@ export default async function HomePage() {
                   delay={index * 0.05}
                   className={spanClass}
                 >
-                  <article className="flex h-full flex-col rounded-[8px] border border-border bg-canvas p-6 sm:p-7">
+                  <article className="group flex h-full flex-col rounded-[8px] border border-border bg-canvas p-6 transition-colors duration-200 hover:border-border-strong sm:p-7">
                     {pillar.media ? (
-                      <div className="mb-6">
+                      <EditorialImageReveal
+                        delay={index * 0.06}
+                        className="mb-6"
+                      >
                         <PlaceholderFrame
                           shotId={pillar.media.shotId}
                           aspectRatio={pillar.media.aspectRatio}
@@ -191,8 +221,9 @@ export default async function HomePage() {
                           aspectClass={
                             index === 0 ? "aspect-[16/9]" : "aspect-[4/3]"
                           }
+                          hoverZoom
                         />
-                      </div>
+                      </EditorialImageReveal>
                     ) : null}
 
                     <div className="flex flex-1 flex-col">
@@ -213,9 +244,19 @@ export default async function HomePage() {
           </div>
 
           <div className="mt-10">
-            <ButtonLink href="/pendidikan" variant="secondary" size="md">
+            <ButtonLink
+              href="/pendidikan"
+              variant="secondary"
+              size="md"
+              className="group"
+            >
               <span>Lihat Kurikulum TMI</span>
-              <ArrowRight size={16} weight="regular" aria-hidden="true" />
+              <ArrowRight
+                size={16}
+                weight="regular"
+                aria-hidden="true"
+                className="transition-transform duration-200 group-hover:translate-x-1"
+              />
             </ButtonLink>
           </div>
         </Container>
@@ -245,12 +286,13 @@ export default async function HomePage() {
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
             {featuredPrestasi.map((item, index) => (
               <Reveal key={item.id} delay={index * 0.05}>
-                <article className="flex h-full flex-col rounded-[8px] border border-border bg-surface p-5">
+                <article className="group flex h-full flex-col rounded-[8px] border border-border bg-surface p-5 transition-colors duration-200 hover:border-border-strong">
                   <PlaceholderFrame
                     shotId={item.media.shotId}
                     aspectRatio={item.media.aspectRatio}
                     subject={item.media.subject}
                     aspectClass="aspect-[4/3]"
+                    hoverZoom
                   />
 
                   <div className="mt-5 flex flex-wrap items-center gap-2">
@@ -315,15 +357,16 @@ export default async function HomePage() {
           <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
             {/* Warta Terbaru */}
             <div className="lg:col-span-7">
-              <h3 className="border-b border-border pb-3 font-serif text-xl font-medium text-ink">
+              <h3 className="pb-3 font-serif text-xl font-medium text-ink">
                 Warta Terbaru
               </h3>
+              <AnimatedRule />
 
               <div className="mt-6 space-y-6">
                 {latestWarta.map((article) => (
                   <article
                     key={article.id}
-                    className="grid grid-cols-1 gap-5 rounded-[8px] border border-border bg-canvas p-4 sm:grid-cols-12 sm:items-center sm:p-5"
+                    className="group grid grid-cols-1 gap-5 rounded-[8px] border border-border bg-canvas p-4 transition-colors duration-200 hover:border-border-strong sm:grid-cols-12 sm:items-center sm:p-5"
                   >
                     <div className="sm:col-span-5">
                       <Link href={`/warta/${article.slug}`} className="block">
@@ -332,6 +375,7 @@ export default async function HomePage() {
                           aspectRatio={article.coverMedia.aspectRatio}
                           subject={article.coverMedia.subject}
                           aspectClass="aspect-[16/10]"
+                          hoverZoom
                         />
                       </Link>
                     </div>
@@ -361,9 +405,10 @@ export default async function HomePage() {
 
             {/* Agenda Terdekat */}
             <div className="lg:col-span-5">
-              <h3 className="border-b border-border pb-3 font-serif text-xl font-medium text-ink">
+              <h3 className="pb-3 font-serif text-xl font-medium text-ink">
                 Agenda Terdekat
               </h3>
+              <AnimatedRule delay={0.08} />
 
               <div className="mt-6 space-y-4">
                 {topAgenda.length > 0 ? (

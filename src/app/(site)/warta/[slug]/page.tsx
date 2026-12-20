@@ -12,6 +12,7 @@ import {
   getWartaBySlug,
 } from "@/features/warta/data/wartaRepository";
 import { formatWibDate } from "@/shared/lib/formatters";
+import { EditorialImageReveal } from "@/shared/motion/EditorialImageReveal";
 import { Badge } from "@/shared/ui/Badge";
 import { ButtonLink } from "@/shared/ui/Button";
 import { Container } from "@/shared/ui/Container";
@@ -87,13 +88,17 @@ export default async function WartaDetailPage({
           </div>
 
           <div className="mx-auto mt-8 max-w-4xl">
-            <PlaceholderFrame
-              shotId={article.coverMedia.shotId}
-              aspectRatio={article.coverMedia.aspectRatio}
-              subject={article.coverMedia.subject}
-              aspectClass="aspect-[16/10]"
-              variant="stage"
-            />
+            <EditorialImageReveal immediate delay={0.06}>
+              <PlaceholderFrame
+                shotId={article.coverMedia.shotId}
+                aspectRatio={article.coverMedia.aspectRatio}
+                subject={article.coverMedia.subject}
+                aspectClass="aspect-[16/10]"
+                sizes="(min-width: 1024px) 896px, 100vw"
+                priority
+                variant="stage"
+              />
+            </EditorialImageReveal>
           </div>
 
           <div className="mx-auto mt-10 max-w-[68ch] space-y-6 text-base leading-[1.75] text-ink sm:text-lg">

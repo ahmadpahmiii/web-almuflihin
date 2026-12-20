@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { getProfilPesantren } from "@/features/profil/data/profilRepository";
+import { EditorialImageReveal } from "@/shared/motion/EditorialImageReveal";
+import { ParallaxPhoto } from "@/shared/motion/ParallaxPhoto";
 import { Reveal } from "@/shared/motion/Reveal";
 import { Container } from "@/shared/ui/Container";
 import { PlaceholderFrame } from "@/shared/ui/PlaceholderFrame";
@@ -63,13 +65,18 @@ export default async function ProfilPage() {
             </div>
 
             <div className="lg:col-span-6 lg:sticky lg:top-24">
-              <PlaceholderFrame
-                shotId={profil.historyMedia.shotId}
-                aspectRatio={profil.historyMedia.aspectRatio}
-                subject={profil.historyMedia.subject}
-                aspectClass="aspect-[16/10]"
-                variant="stage"
-              />
+              <ParallaxPhoto amplitudePercent={3.5}>
+                <PlaceholderFrame
+                  shotId={profil.historyMedia.shotId}
+                  aspectRatio={profil.historyMedia.aspectRatio}
+                  subject={profil.historyMedia.subject}
+                  aspectClass="aspect-[16/10]"
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  priority
+                  variant="stage"
+                  frameless
+                />
+              </ParallaxPhoto>
             </div>
           </div>
         </Container>
@@ -213,12 +220,15 @@ export default async function ProfilPage() {
                 className="grid grid-cols-1 items-center gap-8 rounded-[8px] border border-border bg-surface p-6 sm:p-8 lg:grid-cols-12"
               >
                 <div className="mx-auto w-full max-w-[280px] lg:col-span-4 lg:max-w-none">
-                  <PlaceholderFrame
-                    shotId={member.media.shotId}
-                    aspectRatio={member.media.aspectRatio}
-                    subject={member.media.subject}
-                    aspectClass="aspect-[3/4]"
-                  />
+                  <EditorialImageReveal>
+                    <PlaceholderFrame
+                      shotId={member.media.shotId}
+                      aspectRatio={member.media.aspectRatio}
+                      subject={member.media.subject}
+                      aspectClass="aspect-[3/4]"
+                      sizes="(min-width: 1024px) 30vw, 280px"
+                    />
+                  </EditorialImageReveal>
                 </div>
                 <div className="lg:col-span-8">
                   <p className="font-mono text-xs text-brand">{member.role}</p>
@@ -238,13 +248,14 @@ export default async function ProfilPage() {
             {profil.facilities.map((facility) => (
               <article
                 key={facility.id}
-                className="flex flex-col rounded-[8px] border border-border bg-surface p-5"
+                className="group flex flex-col rounded-[8px] border border-border bg-surface p-5 transition-colors duration-200 hover:border-border-strong"
               >
                 <PlaceholderFrame
                   shotId={facility.media.shotId}
                   aspectRatio={facility.media.aspectRatio}
                   subject={facility.media.subject}
                   aspectClass="aspect-[4/3]"
+                  hoverZoom
                 />
                 <h3 className="mt-5 font-serif text-xl font-medium text-ink">
                   {facility.name}

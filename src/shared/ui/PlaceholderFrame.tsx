@@ -1,4 +1,6 @@
 import { Camera } from "@phosphor-icons/react/dist/ssr";
+import Image from "next/image";
+import { getTempMediaAsset } from "@/data/mock/tempMedia";
 
 export interface PlaceholderFrameProps {
   shotId: string;
@@ -8,6 +10,11 @@ export interface PlaceholderFrameProps {
   className?: string;
   variant?: "default" | "stage";
   frameless?: boolean;
+  src?: string;
+  priority?: boolean;
+  loading?: "eager" | "lazy";
+  sizes?: string;
+  hoverZoom?: boolean;
 }
 
 export function PlaceholderFrame({
@@ -18,17 +25,55 @@ export function PlaceholderFrame({
   className = "",
   variant = "default",
   frameless = false,
+  src,
+  priority = false,
+  loading,
+  sizes,
+  hoverZoom = false,
 }: PlaceholderFrameProps) {
   const isStage = variant === "stage";
   const frameClasses = frameless ? "" : "rounded-[8px] border border-border";
+  const tempAsset = getTempMediaAsset(shotId);
+  const resolvedSrc = src ?? tempAsset?.src ?? null;
+  const resolvedObjectPosition = tempAsset?.objectPosition ?? "50% 50%";
+  const resolvedSizes =
+    sizes ??
+    (isStage
+      ? "(min-width: 1024px) 55vw, 100vw"
+      : "(min-width: 1024px) 36vw, (min-width: 640px) 50vw, 100vw");
+
+  if (resolvedSrc) {
+    return (
+      <div
+        data-shot-id={shotId}
+        className={`relative overflow-hidden bg-surface-subtle ${frameClasses} ${aspectClass} ${className}`.trim()}
+      >
+        <Image
+          src={resolvedSrc}
+          alt={subject}
+          fill
+          priority={priority}
+          loading={priority ? undefined : loading}
+          sizes={resolvedSizes}
+          style={{ objectPosition: resolvedObjectPosition }}
+          className={`object-cover ${
+            hoverZoom
+              ? "transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+              : ""
+          }`.trim()}
+        />
+      </div>
+    );
+  }
 
   return (
     <div
       role="img"
+      data-shot-id={shotId}
       aria-label={`${shotId}: ${subject}`}
       className={`relative overflow-hidden bg-surface-subtle ${frameClasses} ${aspectClass} ${className}`.trim()}
     >
-      {/* Subtle architectural inset border and corner ticks for visual framing & zoom clarity */}
+      {/* Architectural fallback when a media slot has no temporary or Sanity image yet */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-3 rounded-[4px] border border-border/80"
@@ -50,7 +95,6 @@ export function PlaceholderFrame({
         className="pointer-events-none absolute right-3 bottom-3 h-3 w-3 border-r-2 border-b-2 border-brand/35"
       />
 
-      {/* Architectural center guide */}
       <div className="relative z-10 flex h-full w-full flex-col items-center justify-center p-6 text-center sm:p-8">
         <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-[6px] border border-border-strong bg-surface text-brand">
           <Camera size={20} weight="regular" aria-hidden="true" />

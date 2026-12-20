@@ -39,6 +39,8 @@ function getSceneBreakpoints(index: number, total: number) {
       opacityInput: [0, 1],
       opacityOutput: [1, 1],
       scaleInput: [0, 1],
+      chapterOpacityInput: [0, 1],
+      chapterOpacityOutput: [1, 1],
       isFirst: true,
       isLast: true,
     };
@@ -57,6 +59,8 @@ function getSceneBreakpoints(index: number, total: number) {
       opacityInput: [0, Math.max(0, nextBoundary - fade), nextBoundary],
       opacityOutput: [1, 1, 0],
       scaleInput: [0, nextBoundary],
+      chapterOpacityInput: [0, Math.max(0, nextBoundary - fade), nextBoundary],
+      chapterOpacityOutput: [1, 1, 0.38],
       isFirst,
       isLast,
     };
@@ -67,6 +71,8 @@ function getSceneBreakpoints(index: number, total: number) {
       opacityInput: [prevBoundary, Math.min(1, prevBoundary + fade), 1],
       opacityOutput: [0, 1, 1],
       scaleInput: [prevBoundary, Math.min(1, prevBoundary + fade), 1],
+      chapterOpacityInput: [prevBoundary, Math.min(1, prevBoundary + fade), 1],
+      chapterOpacityOutput: [0.38, 1, 1],
       isFirst,
       isLast,
     };
@@ -86,6 +92,13 @@ function getSceneBreakpoints(index: number, total: number) {
       nextBoundary - fade,
       nextBoundary,
     ],
+    chapterOpacityInput: [
+      prevBoundary,
+      prevBoundary + fade,
+      nextBoundary - fade,
+      nextBoundary,
+    ],
+    chapterOpacityOutput: [0.38, 1, 1, 0.38],
     isFirst,
     isLast,
   };
@@ -127,6 +140,9 @@ function SceneMediaLayer({
         aspectRatio={chapter.media.aspectRatio}
         subject={chapter.media.subject}
         aspectClass={`${aspectClass} h-full w-full`}
+        sizes="(min-width: 1024px) 55vw, 100vw"
+        priority={index === 0}
+        loading="eager"
         variant="stage"
         frameless
       />
@@ -233,7 +249,7 @@ function WalkthroughStageFrame({
   );
 }
 
-function ChapterCard({
+function ChapterCardContent({
   chapter,
   total,
 }: {
@@ -243,7 +259,7 @@ function ChapterCard({
   const totalPadded = String(total).padStart(2, "0");
 
   return (
-    <article className="rounded-[8px] border border-border bg-surface p-6 sm:p-8 lg:min-h-[65dvh] lg:flex lg:flex-col lg:justify-center lg:border-0 lg:bg-transparent lg:p-0 lg:py-16">
+    <>
       <div className="flex items-center gap-3 font-mono text-xs font-medium text-brand tabular-nums">
         <span className="rounded-[4px] bg-brand-soft px-2 py-0.5">
           {chapter.timeLabel}
@@ -277,6 +293,57 @@ function ChapterCard({
           </li>
         ))}
       </ul>
+    </>
+  );
+}
+
+function StaticChapterCard({
+  chapter,
+  total,
+}: {
+  chapter: WalkthroughChapter;
+  total: number;
+}) {
+  return (
+    <article className="rounded-[8px] border border-border bg-surface p-6 sm:p-8 lg:flex lg:min-h-[65dvh] lg:flex-col lg:justify-center lg:border-0 lg:bg-transparent lg:p-0 lg:py-16">
+      <ChapterCardContent chapter={chapter} total={total} />
+    </article>
+  );
+}
+
+function ScrollChapterCard({
+  chapter,
+  index,
+  total,
+  progress,
+}: {
+  chapter: WalkthroughChapter;
+  index: number;
+  total: number;
+  progress: MotionValue<number>;
+}) {
+  const { chapterOpacityInput, chapterOpacityOutput } = getSceneBreakpoints(
+    index,
+    total,
+  );
+  const desktopOpacity = useTransform(
+    progress,
+    chapterOpacityInput,
+    chapterOpacityOutput,
+  );
+
+  return (
+    <article className="rounded-[8px] border border-border bg-surface p-6 sm:p-8 lg:flex lg:min-h-[65dvh] lg:flex-col lg:justify-center lg:border-0 lg:bg-transparent lg:p-0 lg:py-16">
+      {/* Mobile keeps crisp full opacity for easy touch reading; desktop dims inactive chapters subtly */}
+      <div className="lg:hidden">
+        <ChapterCardContent chapter={chapter} total={total} />
+      </div>
+      <motion.div
+        style={{ opacity: desktopOpacity }}
+        className="hidden lg:block"
+      >
+        <ChapterCardContent chapter={chapter} total={total} />
+      </motion.div>
     </article>
   );
 }
@@ -316,11 +383,13 @@ function ScrollWalkthrough({
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-12">
         {/* Story narrative blocks */}
         <div className="space-y-6 pb-4 lg:col-span-5 lg:space-y-0 lg:divide-y lg:divide-border lg:pb-0">
-          {chapters.map((chapter) => (
-            <ChapterCard
+          {chapters.map((chapter, index) => (
+            <ScrollChapterCard
               key={chapter.id}
               chapter={chapter}
+              index={index}
               total={chapters.length}
+              progress={smoothProgress}
             />
           ))}
         </div>
@@ -381,7 +450,10 @@ export function CampusWalkthroughStory({
                 className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-10"
               >
                 <div className="lg:col-span-5">
-                  <ChapterCard chapter={chapter} total={chapters.length} />
+                  <StaticChapterCard
+                    chapter={chapter}
+                    total={chapters.length}
+                  />
                 </div>
                 <div className="lg:col-span-7">
                   <PlaceholderFrame
@@ -389,6 +461,7 @@ export function CampusWalkthroughStory({
                     aspectRatio={chapter.media.aspectRatio}
                     subject={chapter.media.subject}
                     aspectClass="aspect-[4/3]"
+                    sizes="(min-width: 1024px) 55vw, 100vw"
                     variant="stage"
                   />
                 </div>

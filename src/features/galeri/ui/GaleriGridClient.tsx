@@ -96,6 +96,7 @@ export function GaleriGridClient({ photos }: GaleriGridClientProps) {
                   aspectRatio={photo.media.aspectRatio}
                   subject={photo.media.subject}
                   aspectClass="aspect-[4/3]"
+                  hoverZoom
                   className="transition-colors group-hover:border-brand/50"
                 />
               </button>
