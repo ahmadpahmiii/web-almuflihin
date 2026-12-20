@@ -16,6 +16,7 @@ export interface WartaMediaSlot {
   subject: string;
   alt: string;
   imageUrl?: string;
+  objectPosition?: string;
 }
 
 export interface WartaArticle {

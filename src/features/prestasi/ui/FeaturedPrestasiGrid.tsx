@@ -25,13 +25,15 @@ export function FeaturedPrestasiGrid({ items }: FeaturedPrestasiGridProps) {
             <button
               type="button"
               onClick={() => setSelectedIndex(index)}
-              aria-label={`Lihat detail prestasi: ${item.title}`}
+              aria-label={`Lihat Detail: ${item.title}`}
               className="group flex h-full w-full flex-col rounded-[8px] border border-border bg-canvas p-5 text-left transition-colors duration-200 hover:border-brand active:scale-[0.99]"
             >
               <PlaceholderFrame
                 shotId={item.media.shotId}
                 aspectRatio={item.media.aspectRatio}
                 subject={item.media.subject}
+                src={item.media.imageUrl}
+                objectPosition={item.media.objectPosition}
                 aspectClass="aspect-[4/3]"
                 className="w-full"
                 hoverZoom
@@ -99,6 +101,8 @@ export function FeaturedPrestasiGrid({ items }: FeaturedPrestasiGridProps) {
               shotId={activeItem.media.shotId}
               aspectRatio={activeItem.media.aspectRatio}
               subject={activeItem.media.subject}
+              src={activeItem.media.imageUrl}
+              objectPosition={activeItem.media.objectPosition}
               aspectClass="aspect-[16/10]"
               variant="stage"
             />

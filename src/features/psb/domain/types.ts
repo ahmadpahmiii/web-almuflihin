@@ -22,6 +22,7 @@ export interface PsbBrochureMedia {
   subject: string;
   alt: string;
   imageUrl?: string;
+  objectPosition?: string;
 }
 
 export interface PsbConfig {
@@ -34,7 +35,9 @@ export interface PsbConfig {
   feeBreakdown: PsbFeeItem[];
   requirements: string[];
   brochureHighlights: string[];
+  brochurePdfUrl?: string;
   brochurePdfLabel: string;
+  brochurePngUrl?: string;
   brochurePngLabel: string;
   brochureMedia: PsbBrochureMedia;
   panitiaWhatsapp: string;
