@@ -10,15 +10,20 @@
     "typecheck": "tsc --noEmit",
     "lint": "biome check .",
     "format": "biome format --write .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "typegen": "sanity schema extract --force --path=src/sanity/schema.json && sanity typegen generate"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",
+    "@sanity/image-url": "^2.2.0",
+    "@sanity/vision": "^7.1.0",
     "lenis": "^1.3.32",
     "motion": "^15.0.3",
     "next": "^16.5.3",
+    "next-sanity": "^13.5.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "sanity": "^7.1.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {

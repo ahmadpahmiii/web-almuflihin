@@ -158,6 +158,8 @@ export function PrestasiGalleryClient({ items }: PrestasiGalleryClientProps) {
                   shotId={item.media.shotId}
                   aspectRatio={item.media.aspectRatio}
                   subject={item.media.subject}
+                  src={item.media.imageUrl}
+                  objectPosition={item.media.objectPosition}
                   aspectClass="aspect-[4/3]"
                   hoverZoom
                   className="transition-colors group-hover:border-brand/50"
@@ -272,6 +274,9 @@ export function PrestasiGalleryClient({ items }: PrestasiGalleryClientProps) {
             shotId={selectedItem.media.shotId}
             aspectRatio={selectedItem.media.aspectRatio}
             subject={selectedItem.media.subject}
+            src={selectedItem.media.imageUrl}
+            objectPosition={selectedItem.media.objectPosition}
+            sizes="(min-width: 768px) 640px, 92vw"
             aspectClass="aspect-[4/3]"
             variant="stage"
           />

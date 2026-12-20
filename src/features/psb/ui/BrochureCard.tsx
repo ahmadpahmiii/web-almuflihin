@@ -2,7 +2,7 @@
 
 import { CheckCircle, Eye, FilePdf } from "@phosphor-icons/react";
 import { useState } from "react";
-import { Button } from "@/shared/ui/Button";
+import { Button, ButtonLink } from "@/shared/ui/Button";
 import { LightboxModal } from "@/shared/ui/LightboxModal";
 import { PlaceholderFrame } from "@/shared/ui/PlaceholderFrame";
 import type { PsbBrochureMedia } from "../domain/types";
@@ -10,7 +10,9 @@ import type { PsbBrochureMedia } from "../domain/types";
 interface BrochureCardProps {
   academicYear: string;
   highlights: readonly string[];
+  pdfUrl?: string;
   pdfLabel: string;
+  pngUrl?: string;
   pngLabel: string;
   media: PsbBrochureMedia;
 }
@@ -18,12 +20,15 @@ interface BrochureCardProps {
 export function BrochureCard({
   academicYear,
   highlights,
+  pdfUrl,
   pdfLabel,
+  pngUrl,
   pngLabel,
   media,
 }: BrochureCardProps) {
   const [previewOpen, setPreviewOpen] = useState(false);
   const [pdfNotice, setPdfNotice] = useState(false);
+  const resolvedPngUrl = pngUrl ?? media.imageUrl;
 
   return (
     <div className="grid grid-cols-1 items-center gap-8 rounded-[8px] border border-border bg-surface p-6 sm:p-8 lg:grid-cols-12">
@@ -38,6 +43,9 @@ export function BrochureCard({
             shotId={media.shotId}
             aspectRatio={media.aspectRatio}
             subject={media.subject}
+            src={media.imageUrl}
+            objectPosition={media.objectPosition}
+            sizes="(min-width: 1024px) 360px, 260px"
             aspectClass="aspect-[3/4]"
             className="transition-colors group-hover:border-brand/50"
           />
@@ -74,15 +82,22 @@ export function BrochureCard({
         </ul>
 
         <div className="mt-7 flex flex-wrap gap-3">
-          <Button
-            type="button"
-            variant="primary"
-            size="md"
-            onClick={() => setPdfNotice(true)}
-          >
-            <FilePdf size={18} weight="regular" aria-hidden="true" />
-            <span>{pdfLabel}</span>
-          </Button>
+          {pdfUrl ? (
+            <ButtonLink href={pdfUrl} external variant="primary" size="md">
+              <FilePdf size={18} weight="regular" aria-hidden="true" />
+              <span>{pdfLabel}</span>
+            </ButtonLink>
+          ) : (
+            <Button
+              type="button"
+              variant="primary"
+              size="md"
+              onClick={() => setPdfNotice(true)}
+            >
+              <FilePdf size={18} weight="regular" aria-hidden="true" />
+              <span>{pdfLabel}</span>
+            </Button>
+          )}
           <Button
             type="button"
             variant="secondary"
@@ -94,13 +109,14 @@ export function BrochureCard({
           </Button>
         </div>
 
-        {pdfNotice ? (
+        {pdfNotice && !pdfUrl ? (
           <p
             role="status"
             className="mt-4 rounded-[6px] border border-border bg-surface-subtle px-4 py-3 text-xs leading-relaxed text-ink-muted"
           >
-            Pratinjau Fase 1: berkas PDF cetak resmi (BROSUR-PDF) akan
-            dihubungkan langsung dari CMS pada tahap integrasi berikutnya.
+            Berkas brosur PDF siap cetak sedang diperbarui oleh Panitia PSB.
+            Anda dapat melihat pratinjau brosur resmi atau menghubungi WhatsApp
+            Panitia PSB untuk salinan terbaru.
           </p>
         ) : null}
       </div>
@@ -110,10 +126,26 @@ export function BrochureCard({
         onClose={() => setPreviewOpen(false)}
         title={`Brosur Resmi PSB TA ${academicYear}`}
         footer={
-          <p className="text-xs text-ink-muted">
-            Slot aset BROSUR-PNG (resolusi tinggi) siap digantikan dengan berkas
-            brosur resmi Pondok Pesantren Al-Muflihin.
-          </p>
+          resolvedPngUrl ? (
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="text-xs text-ink-muted">
+                Pratinjau Brosur Resmi PSB Tahun Ajaran {academicYear}.
+              </p>
+              <ButtonLink
+                href={resolvedPngUrl}
+                external
+                variant="secondary"
+                size="sm"
+              >
+                <span>Buka Gambar Resolusi Tinggi</span>
+              </ButtonLink>
+            </div>
+          ) : (
+            <p className="text-xs text-ink-muted">
+              Slot aset BROSUR-PNG (resolusi tinggi) siap digantikan dengan
+              berkas brosur resmi Pondok Pesantren Al-Muflihin.
+            </p>
+          )
         }
       >
         <div className="mx-auto max-w-md">
@@ -121,6 +153,9 @@ export function BrochureCard({
             shotId={media.shotId}
             aspectRatio={media.aspectRatio}
             subject={media.subject}
+            src={media.imageUrl}
+            objectPosition={media.objectPosition}
+            sizes="(min-width: 640px) 448px, 90vw"
             aspectClass="aspect-[3/4]"
             variant="stage"
           />

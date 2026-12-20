@@ -4,6 +4,7 @@ export interface PendidikanMediaSlot {
   subject: string;
   alt: string;
   imageUrl?: string;
+  objectPosition?: string;
 }
 
 export interface TmiStage {

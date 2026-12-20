@@ -11,6 +11,7 @@ export interface PlaceholderFrameProps {
   variant?: "default" | "stage";
   frameless?: boolean;
   src?: string;
+  objectPosition?: string;
   priority?: boolean;
   loading?: "eager" | "lazy";
   sizes?: string;
@@ -26,6 +27,7 @@ export function PlaceholderFrame({
   variant = "default",
   frameless = false,
   src,
+  objectPosition,
   priority = false,
   loading,
   sizes,
@@ -35,12 +37,13 @@ export function PlaceholderFrame({
   const frameClasses = frameless ? "" : "rounded-[8px] border border-border";
   const tempAsset = getTempMediaAsset(shotId);
   const resolvedSrc = src ?? tempAsset?.src ?? null;
-  const resolvedObjectPosition = tempAsset?.objectPosition ?? "50% 50%";
+  const resolvedObjectPosition =
+    objectPosition ?? tempAsset?.objectPosition ?? "50% 50%";
   const resolvedSizes =
     sizes ??
     (isStage
-      ? "(min-width: 1024px) 55vw, 100vw"
-      : "(min-width: 1024px) 36vw, (min-width: 640px) 50vw, 100vw");
+      ? "(min-width: 1280px) 640px, (min-width: 1024px) 50vw, 100vw"
+      : "(min-width: 1280px) 380px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 94vw");
 
   if (resolvedSrc) {
     return (

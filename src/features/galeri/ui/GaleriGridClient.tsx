@@ -95,6 +95,8 @@ export function GaleriGridClient({ photos }: GaleriGridClientProps) {
                   shotId={photo.media.shotId}
                   aspectRatio={photo.media.aspectRatio}
                   subject={photo.media.subject}
+                  src={photo.media.imageUrl}
+                  objectPosition={photo.media.objectPosition}
                   aspectClass="aspect-[4/3]"
                   hoverZoom
                   className="transition-colors group-hover:border-brand/50"
@@ -172,6 +174,9 @@ export function GaleriGridClient({ photos }: GaleriGridClientProps) {
             shotId={activePhoto.media.shotId}
             aspectRatio={activePhoto.media.aspectRatio}
             subject={activePhoto.media.subject}
+            src={activePhoto.media.imageUrl}
+            objectPosition={activePhoto.media.objectPosition}
+            sizes="(min-width: 768px) 640px, 92vw"
             aspectClass="aspect-[4/3]"
             variant="stage"
           />

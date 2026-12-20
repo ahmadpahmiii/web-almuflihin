@@ -93,8 +93,10 @@ export default async function WartaDetailPage({
                 shotId={article.coverMedia.shotId}
                 aspectRatio={article.coverMedia.aspectRatio}
                 subject={article.coverMedia.subject}
+                src={article.coverMedia.imageUrl}
+                objectPosition={article.coverMedia.objectPosition}
                 aspectClass="aspect-[16/10]"
-                sizes="(min-width: 1024px) 896px, 100vw"
+                sizes="(min-width: 1024px) 896px, 94vw"
                 priority
                 variant="stage"
               />

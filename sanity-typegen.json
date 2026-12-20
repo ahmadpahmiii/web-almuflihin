@@ -1,0 +1,6 @@
+{
+  "path": "./src/**/*.{ts,tsx}",
+  "schema": "./src/sanity/schema.json",
+  "generates": "./src/sanity/types.generated.ts",
+  "overloadClientMethods": false
+}

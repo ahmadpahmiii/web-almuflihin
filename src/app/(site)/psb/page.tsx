@@ -184,7 +184,9 @@ export default async function PsbPage() {
           <BrochureCard
             academicYear={psb.academicYear}
             highlights={psb.brochureHighlights}
+            pdfUrl={psb.brochurePdfUrl}
             pdfLabel={psb.brochurePdfLabel}
+            pngUrl={psb.brochurePngUrl}
             pngLabel={psb.brochurePngLabel}
             media={psb.brochureMedia}
           />
