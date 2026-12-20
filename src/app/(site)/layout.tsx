@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { ReactNode } from "react";
 import { getKontakData } from "@/features/kontak/data/kontakRepository";
 import {
@@ -67,6 +68,7 @@ export default async function SiteLayout({
           academicYear={psb.academicYear}
           activeWaveSummary={activeWaveSummary}
         />
+        <Analytics />
       </Zone1Provider>
     </LenisProvider>
   );

@@ -30,7 +30,7 @@ Build a fast, dignified, **Editorial Academic Heritage** web profile for **Pondo
 | Dynamic Sanity CMS (Warta, Agenda/Events, Prestasi, Galeri, PSB Config, Pengumuman, Profil/FAQ) | Database storage or public display of applicant NIKs / personal documents |
 | Lean 6-field PSB form redirecting cleanly to Panitia WhatsApp (+ copy fallback) | Online payment gateway / tuition billing / applicant status portal |
 | Structured editorial media placeholders + Master Photo/Video Shot List | Full multi-language EN/AR switching (code remains i18n-ready; Arabic used as calligraphic accents) |
-| Production (`almuflihin.ponpes.id`) + Staging (`staging.almuflihin.ponpes.id`) + Docker/CI FDE repo | Self-managed VPS as production single point of failure |
+| Production (`almuflihin.ponpes.id`) + Staging (`staging.almuflihin.ponpes.id`) + GitHub Actions CI | Self-managed VPS as production single point of failure |
 
 ### 1.4 Target Personas & Success Metrics
 
@@ -52,7 +52,7 @@ Chosen for **top performance**, **declarative mobile-dev readability**, **rich G
 
 | Layer | Technology / Tool | Why This Choice |
 | :--- | :--- | :--- |
-| **Framework** | **Next.js (App Router)** + **React 19** + **TypeScript (`strict`)** | Industry standard in React/TS & FDE roles. React Server Components (RSC) ship zero JS for static editorial sections; built-in `next/image` (WebP/AVIF), `next/font`, dynamic OG image generation, On-Demand ISR, and `output: "standalone"` for Docker. |
+| **Framework** | **Next.js (App Router)** + **React 19** + **TypeScript (`strict`)** | Industry standard in React/TS & FDE roles. React Server Components (RSC) ship zero JS for static editorial sections; built-in `next/image` (WebP/AVIF), `next/font`, dynamic OG image generation, and On-Demand ISR. |
 | **Styling** | **Tailwind CSS v4** (`@tailwindcss/postcss`) | CSS-first `@theme` design tokens in `globals.css` (no `tailwind.config.js`), Lightning CSS build speed, deterministic spacing/typography utilities. |
 | **Headless CMS & Image CDN** | **Sanity CMS (Free Tier)** + `next-sanity` + `@sanity/image-url` + **Sanity TypeGen** | Verified Free Tier: 20 users, **2 datasets (`production` & `staging`)**, 10,000 docs, 100GB/mo bandwidth, 100GB asset storage, Rp 0/mo forever. Embedded `/studio` works on mobile browsers with Bahasa Indonesia labels. Built-in smart focal-point cropping CDN + PDF hosting + auto-generated TypeScript types. |
 | **Animation & Parallax** | **`motion`** (`motion/react`) | Declarative React motion API (`useScroll`, `useTransform`, `useSpring`, `whileInView`, `layoutId`, `useReducedMotion`). Zero imperative GSAP lifecycle bugs across Next.js routes; clean mental model for mobile devs. |
@@ -62,7 +62,7 @@ Chosen for **top performance**, **declarative mobile-dev readability**, **rich G
 | **Validation** | **Zod** | Single source of truth for PSB form validation, environment variable validation (`env.ts`), and webhook payload parsing. |
 | **Package Manager & Quality** | **pnpm** · **Biome** (lint + format) · **Vitest** · **Playwright** | Fast installs; single Rust linter/formatter; unit tests for WA formatter, Zod schemas, and WIB agenda status; Playwright visual & E2E verification across 1440px and 390px viewports. |
 | **Hosting & DNS** | **Vercel (Free)** + **Cloudflare DNS (Free)** + **Indonesian PANDI Registrar** | `.ponpes.id` registered via Rumahweb / DomaiNesia / Biznet Gio / IDCloudHost, DNS managed on Cloudflare, routed to Vercel Production (`main`) & Staging (`staging`) with free automatic HTTPS. |
-| **FDE DevOps** | **Docker (multi-stage)** · **Docker Compose** · **GitHub Actions** · `/api/health` | Production-grade containerization & CI/CD pipeline baked into the repo—enabling an optional staging VPS mirror (Caddy/Coolify/Oracle Free) without risking live pesantren uptime. |
+| **CI/CD** | **GitHub Actions** · **Vercel Git Integration** | Automated `typecheck`, Biome lint, Vitest, Next.js build, and dependency audit on every PR & push to `develop`/`main`. |
 | **Analytics & SEO** | **Google Search Console** · **Cloudflare Web Analytics** · **Vercel Analytics** | Zero cookie-banner clutter, Rp 0 cost, full search indexing monitoring for `.ponpes.id` plus `/psb` and WhatsApp CTA tracking. |
 
 ---
@@ -80,12 +80,11 @@ flowchart LR
     SanityProd -- "Webhook (HMAC Signed)" --> RevalProd["POST /api/revalidate (Prod)"]
     SanityStg -- "Webhook (HMAC Signed)" --> RevalStg["POST /api/revalidate (Staging)"]
 
-    GitStaging["Git Branch: staging"] --> CI["GitHub Actions CI (Lint, Typecheck, Vitest, Docker Build)"]
+    GitStaging["Git Branch: develop"] --> CI["GitHub Actions CI (Lint, Typecheck, Vitest, Build)"]
     GitMain["Git Branch: main"] --> CI
 
     CI --> VercelStg["Vercel Preview: staging.almuflihin.ponpes.id (noindex)"]
     CI --> VercelProd["Vercel Production: almuflihin.ponpes.id"]
-    CI -. "Optional FDE Mirror" .-> DockerVPS["Docker + Caddy Staging VPS"]
 
     CF["Cloudflare DNS (Free) + .ponpes.id Registrar"] --> VercelProd
     CF --> VercelStg
@@ -300,10 +299,7 @@ Structured as **Feature-Sliced Clean Architecture**, directly analogous to modul
 ```text
 al-muflihin-web/
 ├── .github/workflows/
-│   └── ci.yml                       # Typecheck, Biome lint, Vitest, Next build, Docker check
-├── docker/
-│   ├── Dockerfile                   # Multi-stage Node 22 Alpine (Next.js standalone)
-│   └── docker-compose.yml           # Local/VPS staging mirror runner + healthcheck
+│   └── ci.yml                       # Typecheck, Biome lint, Vitest, Next build, audit
 ├── public/
 │   └── brand/                       # Official crest logo (SVG/PNG) & favicon set
 ├── src/
@@ -321,9 +317,6 @@ al-muflihin-web/
 │   │   │   ├── psb/page.tsx
 │   │   │   └── kontak/page.tsx
 │   │   ├── studio/[[...tool]]/      # Embedded Sanity Studio
-│   │   ├── api/
-│   │   │   ├── health/route.ts      # GET /api/health (FDE liveness/readiness JSON)
-│   │   │   └── revalidate/route.ts  # POST /api/revalidate (HMAC-verified Sanity ISR)
 │   │   ├── opengraph-image.tsx      # Dynamic default OG preview card for WhatsApp
 │   │   ├── robots.ts                # Disallow all on staging; allow all on prod
 │   │   └── sitemap.ts               # Dynamic XML sitemap including /warta/[slug]
@@ -368,9 +361,8 @@ al-muflihin-web/
 
 | Environment | URL | Git Branch | Sanity Dataset | Search Indexing | Protection |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Production** | `https://almuflihin.ponpes.id` (`www` → 301 apex) | `main` | `production` | Indexed (`sitemap.xml` + GSC) | Cloudflare DNS + HTTPS Full (Strict) |
-| **Staging** | `https://staging.almuflihin.ponpes.id` | `staging` | `staging` | **Blocked** (`X-Robots-Tag: noindex, nofollow` + `robots.ts` Disallow `/`) | Vercel Deployment Protection (optional password/auth) |
-| **Local / FDE VPS Mirror** | `http://localhost:3000` (or optional VPS) | feature branches | `staging` | Blocked | Docker multi-stage standalone + `/api/health` |
+| **Production** | `https://almuflihin.ponpes.id` (`www` → 301 apex) | `main` | Production | Indexed (`sitemap.xml` + GSC) | Cloudflare DNS + HTTPS Full (Strict) |
+| **Staging** | `https://staging.almuflihin.ponpes.id` | `develop` | Staging | **Blocked** (`X-Robots-Tag: noindex, nofollow` + `robots.ts` Disallow `/`) | Vercel Deployment Protection (Auth SSO) |
 
 ### 9.2 `.ponpes.id` Domain & Cloudflare DNS Setup Runbook
 1. **Register Domain:** Purchase `almuflihin.ponpes.id` (~Rp 55k–110k/year) via an accredited Indonesian PANDI registrar (Rumahweb, DomaiNesia, Biznet Gio, or IDCloudHost). Prepare required pesantren verification documents: KTP Pengurus + SK Kemenag / NSPP / Surat Permohonan Pimpinan Pondok.
@@ -382,10 +374,8 @@ al-muflihin-web/
    - Create two Sanity webhooks: `production` dataset → `https://almuflihin.ponpes.id/api/revalidate`, and `staging` dataset → `https://staging.almuflihin.ponpes.id/api/revalidate`.
    - Verify `almuflihin.ponpes.id` in **Google Search Console**, submit `/sitemap.xml`, and enable **Cloudflare Web Analytics** + **Vercel Analytics**.
 
-### 9.3 FDE DevOps Deliverables & Monthly Cost Breakdown
-- **`docker/Dockerfile`:** 3-stage build (`deps` → `builder` → minimal non-root `runner` using Next.js `output: "standalone"`), image size `< 180MB`.
-- **`GET /api/health`:** Returns HTTP `200` with `{ status: "ok", environment, sanityDataset, timestamp }` for container/load-balancer readiness probes.
-- **GitHub Actions (`.github/workflows/ci.yml`):** Runs on every PR & push to `staging`/`main` — `pnpm typecheck` → `pnpm lint` (Biome) → `pnpm test` (Vitest) → `pnpm build` → Docker image build check.
+### 9.3 CI/CD Deliverables & Monthly Cost Breakdown
+- **GitHub Actions (`.github/workflows/ci.yml`):** Runs on every PR & push to `develop`/`main` — `pnpm typecheck` → `pnpm lint` (Biome) → `pnpm test` (Vitest) → `pnpm build` → `pnpm audit --audit-level=high`.
 
 | Service | Plan | Recurring Cost |
 | :--- | :--- | :--- |
@@ -495,11 +485,11 @@ During development and staging, every visual slot renders a clean, warm-stone ar
 ## 13. Phased 6–8 Week Implementation Roadmap (Design-First Execution)
 
 > [!IMPORTANT]
-> **Design-First Sequencing:** Phase 1 focuses **100% on visual craft, design system tokens, full 8-route UI, and motion choreography** using typed mock seed data (`src/data/mock/`). Zero CMS, backend CRUD, or Docker overhead until you visually preview and approve the live interface in your browser.
+> **Design-First Sequencing:** Phase 1 focuses **100% on visual craft, design system tokens, full 8-route UI, and motion choreography** using typed mock seed data (`src/data/mock/`). Zero CMS or backend CRUD overhead until you visually preview and approve the live interface in your browser.
 
 | Phase | Timeline | Deliverables | Exit Gate |
 | :--- | :--- | :--- | :--- |
 | **Phase 1: Design System, Full Interactive UI & Animations Preview (No CMS/Backend)** | Weeks 1–3 | Scaffold Next.js App Router + TypeScript + Tailwind v4 `@theme` tokens (zero gradients) + `src/features/*` Clean Architecture + typed `src/data/mock/` seed repository (using all extracted Gemini copy & `PlaceholderFrame` Shot IDs). Build **all 8 public routes** (`/`, `/profil`, `/pendidikan`, `/prestasi`, `/warta`, `/warta/[slug]`, `/galeri`, `/psb` with working 6-field WhatsApp redirect, `/kontak` with clean Google Maps Embed + FAQ) and **all animations** (Signature 4-Chapter Scroll-Scrubbed Campus Walkthrough `Masjid → Kelas TMI → Asrama Room Tour → Ekskul`, desktop-only `Lenis`, `motion` reveals, `layoutId` filters, lightboxes). | Live `localhost:3000` preview approved by user; **Anti-Slop Multi-Agent Review Loop** (Builder → Browser Tester 1440px/390px → Design/A11y Critic) passes with **0 `P0/P1` defects**. |
 | **Phase 2: Dynamic CMS Wiring (Sanity Studio + ISR)** | Weeks 4–5 | Provision Sanity (`production` & `staging` datasets), implement all 7 Bahasa Indonesia schemas + mobile-friendly `/studio` desk + `sanity typegen`. Swap `features/*/data` adapters from `src/data/mock/` to Sanity GROQ queries + signed `/api/revalidate` On-Demand ISR webhook. | Staff can publish Warta, Agenda, Prestasi, Galeri, and PSB config from mobile `/studio` and see live updates in 1–3s with zero UI regressions. |
-| **Phase 3: FDE DevOps, Staging/Prod `.ponpes.id`, SEO/OG & Audits** | Week 6 | Add production multi-stage `Dockerfile`, `docker-compose.yml`, `/api/health`, GitHub Actions CI (`typecheck`, Biome, Vitest, Playwright, Docker check). Deploy `staging.almuflihin.ponpes.id` (`noindex`) via Cloudflare DNS. Wire dynamic WhatsApp `opengraph-image.tsx`, `sitemap.ts`, `robots.ts`, Cloudflare + Vercel Analytics. Run `debug-optimize-lcp`, `a11y-debugging`, `ponytail-review`, and `security-audit`. | CI green, staging live & blocked from Google indexing, LCP `< 2.5s`, CLS `< 0.1`, WCAG AA pass, zero security findings. |
+| **Phase 3: SEO, OG Cards, Analytics & Production Readiness** | Week 6 | Configure `robots.ts` (disallow staging, allow prod excluding `/admin`), dynamic `sitemap.ts` (including `/warta/[slug]`), branded `opengraph-image.tsx` for WhatsApp previews, `X-Robots-Tag: noindex, nofollow` on Preview deployments, and Vercel Analytics (`@vercel/analytics`). Promote `develop` → `main` after CI & Staging QA pass. | CI green, staging blocked from Google indexing, OG preview card live, LCP `< 2.5s`, CLS `< 0.1`, WCAG AA pass, zero security findings. |
 | **Phase 4: Content `[VERIFY]`, Real Media Swap & Production Launch** | Weeks 7–8 | Pengurus Pondok signs off `[VERIFY]` Content Table, uploads real photos/brochure per Master Shot List into Sanity `production`, verifies `.ponpes.id` DNS via Cloudflare, promotes `staging` → `main`, and submits sitemap to Google Search Console. | `https://almuflihin.ponpes.id` live with authentic media, verified data, and Rp 0/mo hosting. |
