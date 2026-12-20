@@ -1,0 +1,118 @@
+# AGENTS.md — Pondok Pesantren Al-Muflihin Web Profile
+
+> Repository instructions for autonomous and cloud Remote Agent sessions.
+> Read this file and `docs/PRD_Pondok_Pesantren_Al_Muflihin.md` completely before making any design or engineering decisions.
+
+---
+
+## 1. Source of Truth & Phase 1 Scope
+
+- **Source of Truth:** `docs/PRD_Pondok_Pesantren_Al_Muflihin.md` (overrides any conflicting general guideline).
+- **Project Root:** The Next.js project lives directly in the **repository root** (`.`). Do NOT scaffold inside any scratch folder or nested subdirectory.
+- **Phase 1 Strict Scope (Design-First UI/UX & Interactive Animation Preview):**
+  - Complete design system tokens, all **8 public routes** (`/`, `/profil`, `/pendidikan`, `/prestasi`, `/warta`, `/warta/[slug]`, `/galeri`, `/psb`, `/kontak`), animations, interactive states, and typed mock repository (`src/data/mock/`).
+  - Seed all visible Al-Muflihin copy, stats, achievements, news, agenda, and PSB waves from **PRD Section 11** behind clean `src/features/*/{domain,data,ui}` repository interfaces so Sanity can replace `src/data/mock/` in Phase 2 with zero UI changes.
+- **Out of Scope in Phase 1 (Do NOT build):**
+  - Sanity CMS, `/studio`, databases, backend CRUD, authentication, `/api/revalidate`, Docker, or production deployment.
+
+---
+
+## 2. Mandatory Stack & Clean Architecture
+
+- **Core Stack:** Next.js (App Router, RSC-first) + React 19 + TypeScript (`strict: true`) + Tailwind CSS v4 (`@tailwindcss/postcss`, CSS-first `@theme` tokens in `src/app/globals.css`, **zero `tailwind.config.js`**) + `zod` + `pnpm` + Biome.
+- **Feature-Sliced Clean Architecture:**
+  - `src/app/(site)/*` — thin Server Component route entrypoints (`layout.tsx`, `page.tsx`, `profil/page.tsx`, `pendidikan/page.tsx`, `prestasi/page.tsx`, `warta/page.tsx`, `warta/[slug]/page.tsx`, `galeri/page.tsx`, `psb/page.tsx`, `kontak/page.tsx`).
+  - `src/features/{profil,pendidikan,prestasi,warta,galeri,psb,kontak}/{domain,data,ui}` — vertical feature slices. Features import only from `src/shared/*` and their own `domain/` and `data/` adapters; **never import another feature's internals**.
+  - `src/data/mock/*` — typed seed data matching domain interfaces.
+  - `src/shared/{config,lib,motion,ui}` — cross-cutting primitives with zero business logic.
+- **Motion & Scroll:**
+  - Use `motion` (`motion/react`) isolated in small `'use client'` leaf components.
+  - Desktop-only smooth scroll via `lenis` (`lenis/react`, `smoothWheel: true`, `syncTouch: false` so mobile touch scrolling stays 100% native).
+  - Full `prefers-reduced-motion` support (`useReducedMotion`, disabling Lenis and scroll-linked scaling with static fallback).
+  - **ZERO GSAP.**
+  - **ZERO `window.addEventListener('scroll')`.**
+  - **ZERO `useState` on continuous scroll progress ticks** — drive all scroll-linked scale/opacity purely via `useScroll` + `useSpring` + `useTransform` `MotionValue`s on GPU-composited `transform` and `opacity` only.
+- **Typography (`next/font/google`, self-hosted with `font-display: swap`):**
+  - `Newsreader` — display serif. Any italic display word with descenders (`y g j p q`) MUST use `leading-[1.15]` minimum and `pb-1` clearance.
+  - `Plus Jakarta Sans` — body, UI, navigation, buttons, forms, and `tabular-nums` for all metrics, dates, and fees.
+  - `Amiri` — Arabic calligraphic accents strictly with `dir="rtl"` and `lang="ar"`.
+  - `JetBrains Mono` — schedule timestamps (`04.00 WIB`), publication dates, academic year tags, and Shot IDs.
+  - **Banned fonts:** `Inter`, `Roboto`, `Open Sans`, `Fraunces`, `Instrument Serif`.
+- **Icons:** `@phosphor-icons/react` ONLY (standardized stroke weight, e.g. `weight="regular"`).
+  - **Banned:** `lucide-react`, hand-rolled decorative SVG icons, and emojis in code, markup, UI, copy, or alt text.
+
+---
+
+## 3. Non-Negotiable Anti-Slop Design System Locks
+
+> PRD Section 4 and Section 10 take precedence over any conflicting generic rule.
+
+- **Design Read:** Editorial Academic Heritage web profile for Indonesian parents (*calon wali santri*) and prospective santri of Pondok Pesantren Al-Muflihin (Cirebon).
+- **Dials:** `DESIGN_VARIANCE: 6` · `MOTION_INTENSITY: 7` · `VISUAL_DENSITY: 3`.
+- **ZERO GRADIENTS:** No `linear-gradient`, `radial-gradient`, `conic-gradient`, mesh blobs, or gradient overlays anywhere in CSS or SVG. Flat architectural surfaces only.
+- **Light Editorial-Only Theme Lock:**
+  - Canvas: `#FAFAF9` (`--color-canvas`)
+  - Surface: `#FFFFFF` (`--color-surface`)
+  - Surface Subtle: `#F3F4F2` (`--color-surface-subtle`)
+  - Hairline Borders: `1px solid #E4E6E3` (`--color-border`) and `#CDD2CC` (`--color-border-strong`)
+  - Ink: `#111513` (`--color-ink`), Muted: `#525A56` (`--color-ink-muted`), Subtle: `#6E7772` (`--color-ink-subtle`)
+  - Single Locked Brand Accent: Deep Pesantren Forest `#133A2C` (`--color-brand`), Hover `#0D2A20` (`--color-brand-hover`), Soft `#EAF2EE` (`--color-brand-soft`).
+  - Only the single closing PSB CTA band and footer use solid `#133A2C` with white ink. No mid-scroll dark mode switches.
+  - **No heavy drop shadows** (`shadow-md`, `shadow-lg`, `shadow-xl` banned).
+  - **No banned palettes:** Reject beige+brass (`#FAF8F4` / `#B08D57`) and neon-gold/dark-emerald AI templates.
+- **ZERO Em-Dashes (`—`) and ZERO Emojis** in any rendered Indonesian UI string (headlines, eyebrows, pills, body, quotes, captions, buttons, alt text). Use commas, colons, periods, or middots (`·`) instead.
+- **Shape Consistency Lock:**
+  - Cards & media frames: `rounded-[8px]` (`border border-border`).
+  - Buttons & form inputs: `rounded-[6px]`.
+  - Micro status badges only: `rounded-full px-2.5 py-0.5 text-xs`.
+- **Navigation & Hero Hard Caps:**
+  - Sticky desktop navbar: single line, height `<= 72px`, 6 concise links + 1 solid `Daftar PSB` button, zero wrapped CTA labels. Clean drawer below `1024px`.
+  - Hero: `min-h-[100dvh]` (NEVER `h-screen`), top padding `<= pt-24`, max 4 text elements (Arabic title/eyebrow, H1 `<= 2` lines, subtext `<= 20` words, 1 primary + max 1 secondary CTA), primary CTA visible above the fold.
+  - **No duplicate CTA intent labels** on the same page.
+- **Layout Rhythm & Anti-Slop Bans:**
+  - **Eyebrow restraint:** Uppercase tracked micro-labels count `<= ceil(sections / 3)` per page.
+  - **Zero repeated section layout families** on the same page.
+  - **No split-header bloat** (no left big headline + right small explainer paragraph as section headers; use vertical stack).
+  - **No 18-row `divide-y` list dumps** (use categorized tab groups or cards).
+  - **Bento cell count matches item count exactly** (zero blank tiles).
+  - **No text pills or decorative labels overlaid on photos.**
+  - **No decorative scroll cues** (`Scroll`, `↓ scroll`), section-numbering eyebrows (`00 / INDEX`), version footers, or decorative dots.
+- **Visual Slots (`PlaceholderFrame`):**
+  - Every image/video slot uses a dignified architectural `PlaceholderFrame` displaying the exact **Shot ID**, **Aspect Ratio**, and **Subject Guide** from **PRD Section 12** (with subtle architectural framing so scroll-zoom and parallax read clearly before real photography arrives).
+- **Interactive States & Accessibility (WCAG AA):**
+  - **Loading:** Shape-matched flat stone skeletons (`bg-surface-subtle animate-pulse`), never circular spinner overlays.
+  - **Empty:** Calm editorial state explaining when no items exist.
+  - **Error:** Inline field errors BELOW inputs; labels ALWAYS above inputs with `gap-2`; never placeholder-as-label.
+  - **Tactile:** `:active` buttons apply `scale-[0.98]` over `150ms`.
+  - **Contrast & Overflow:** WCAG AA contrast (`>= 4.5:1`) on all buttons, form labels, inputs, placeholders, and error messages. Visible keyboard focus rings. Zero horizontal overflow at `390px`.
+
+---
+
+## 4. Engineering Discipline
+
+- **Complete Output Only:** Zero stubs, zero `// TODO`, zero `// ...`, zero omitted sections. Every one of the 8 routes, filters, lightboxes, accordions, YouTube click-to-play facade, 4-chapter scroll walkthrough, and 6-field PSB -> WhatsApp form (+ clipboard copy fallback, zero NIK) must be completely implemented.
+- **Keep Code Lean:** Write the minimum clean code that fully solves the task. No unrequested abstractions, unused wrappers, or dead files.
+- **Targeted Unit Tests:** Include clean unit checks (Vitest or Node test runner) for:
+  1. PSB Zod schema validation (all 6 fields, zero NIK).
+  2. WhatsApp URL builder & `encodeURIComponent` formatting.
+  3. WIB (`Asia/Jakarta`) agenda auto-split (*Akan Datang* vs *Telah Selesai*).
+- **Verification Gate Before Committing:**
+  - Ensure `pnpm` is installed (`corepack enable` or `npm install -g pnpm` if missing).
+  - Run all of the following and ensure exit code `0`:
+    - `pnpm typecheck`
+    - `pnpm lint` (Biome)
+    - `pnpm test`
+    - `pnpm build`
+
+---
+
+## 5. Mandatory 4-Role Anti-Slop Review Loop & Exit Gate
+
+Execute Phase 1 through 4 distinct roles before finalizing:
+
+1. **Role 1: Design System & Mock Architect** — Tailwind v4 `@theme` tokens in `src/app/globals.css`, `next/font/google` setup, `PlaceholderFrame`, motion primitives (`LenisProvider`, `Reveal`, `CampusWalkthroughStory`), and `src/data/mock/` + `src/features/*/{domain,data}` contracts.
+2. **Role 2: UI/UX Developer** — Implements all 8 public routes, interactive states (skeletons, empty states, inline validation errors, lightboxes, YouTube Poster Facade, `:active` push feedback), and passes `pnpm typecheck`, `pnpm lint`, `pnpm test`, and `pnpm build`.
+3. **Role 3: Live Browser UI/UX Tester** — Runs `pnpm dev`, visits every route at **Desktop (`1440×900`)** and **Mobile (`390×844`)**, scrolls through all 4 chapters of the Campus Walkthrough (`04.00 → 21.00`) to verify zoom and scene transitions, tests the 6-field PSB → WhatsApp redirect and *"Salin Format Pendaftaran"* clipboard fallback, confirms `/kontak` Google Maps embed renders cleanly with zero console/CORS errors, and captures screenshots.
+4. **Role 4: Anti-Slop Design & A11y Critic** — Audits live screenshots and DOM against **PRD Section 10 Hard Anti-Slop Design Gate Checklist** (zero gradients, zero heavy shadows, zero em-dashes, zero emojis, hero fit & caps, single-line nav `<= 72px`, eyebrow restraint, zero repeated layouts, contrast `>= 4.5:1`, zero horizontal overflow on `390px`, reduced-motion fallback). Returns any `P0`/`P1` defects to Role 2 for fixes, then re-verifies in the browser.
+
+**Exit Gate:** Do NOT finish or push the final Phase 1 branch until **0 P0/P1 defects** remain and `pnpm typecheck`, `pnpm lint`, `pnpm test`, and `pnpm build` all pass.
