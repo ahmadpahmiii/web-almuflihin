@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  /* Surfaces: Architectural Bone & Stone (Zero Gradients) */
+  --color-canvas: #fafaf9;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f3f4f2;
+  --color-border: #e4e6e3;
+  --color-border-strong: #cdd2cc;
+
+  /* Ink: High-Contrast Charcoal & Graphite */
+  --color-ink: #111513;
+  --color-ink-muted: #525a56;
+  --color-ink-subtle: #5f6863;
+
+  /* Single Locked Brand Accent */
+  --color-brand: #133a2c;
+  --color-brand-hover: #0d2a20;
+  --color-brand-soft: #eaf2ee;
+
+  /* Muted Semantic Status Tints (Badges & Inline Alerts Only) */
+  --color-status-open-bg: #eaf2ee;
+  --color-status-open-fg: #133a2c;
+  --color-status-warn-bg: #f7f1df;
+  --color-status-warn-fg: #7a5400;
+  --color-status-error-bg: #fbeaea;
+  --color-status-error-fg: #992b2b;
+}
+
+@theme inline {
+  /* Typography linked to next/font/google variables on <html> */
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-plus-jakarta), system-ui, sans-serif;
+  --font-arabic: var(--font-amiri), serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-soft);
+    color: var(--color-brand);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  a,
+  button {
+    text-underline-offset: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

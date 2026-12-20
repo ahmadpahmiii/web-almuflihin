@@ -129,3 +129,21 @@ Whenever a skill listed below is available in the agent runtime, the assigned ro
 > **Repo-wide audits & PR workflow (on demand only):** Use `ponytail-audit` for full-repo quality audits, `ponytail-debt` to list `shortcut:` comments, `grill-me` / `grilling` to stress-test plans before building, and `ponytail-task-to-pr` only when explicitly invoked by name. Note: `transitions-ui-generation` is optional and must NOT add AI-wireframe gimmicks that clash with Al-Muflihin's Editorial Academic Heritage aesthetic.
 
 **Exit Gate:** Do NOT finish or push the final Phase 1 branch until **0 P0/P1 defects** remain and `pnpm typecheck`, `pnpm lint`, `pnpm test`, and `pnpm build` all pass.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
